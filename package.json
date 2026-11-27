@@ -1,0 +1,20 @@
+{
+  "name": "farmpadi",
+  "version": "1.0.0",
+  "description": "Pidgin English chatbot for agricultural extension services in Nasarawa State, Nigeria. Final-year BSc Computer Science project.",
+  "author": "Abdulganiyu Abdulkarim (FT22BCMP0752)",
+  "license": "MIT",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node scripts/build.js",
+    "evaluate": "node scripts/evaluate.js",
+    "dev": "npm run build && node server.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

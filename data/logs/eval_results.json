@@ -1,0 +1,81 @@
+{
+  "corpusSize": 120,
+  "trainSize": 84,
+  "testSize": 36,
+  "accuracy": 94.4,
+  "macroF1": 95.9,
+  "fallbackRate": 0,
+  "avgResponseTimeMs": 1.03,
+  "targets": {
+    "accuracy": {
+      "target": "≥ 90%",
+      "pass": true
+    },
+    "responseTime": {
+      "target": "< 3000 ms",
+      "pass": true
+    }
+  },
+  "perIntent": {
+    "greeting": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "help": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "crop_cultivation": {
+      "precision": 0.857,
+      "recall": 0.857,
+      "f1": 0.857
+    },
+    "input_guidance": {
+      "precision": 0.8,
+      "recall": 1,
+      "f1": 0.889
+    },
+    "pest_disease": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "planting_calendar": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "market_guidance": {
+      "precision": 1,
+      "recall": 0.8,
+      "f1": 0.889
+    },
+    "thanks": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "goodbye": {
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    }
+  },
+  "confusions": [
+    {
+      "text": "wetin be the correct spacing for maize",
+      "expected": "crop_cultivation",
+      "got": "input_guidance",
+      "confidence": 0.316
+    },
+    {
+      "text": "how i go take find buyer for soybean for doma",
+      "expected": "market_guidance",
+      "got": "crop_cultivation",
+      "confidence": 0.528
+    }
+  ],
+  "evaluatedAt": "2026-07-19T13:57:08.009Z"
+}

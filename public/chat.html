@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>FarmPadi Chat — Ask am for Pidgin</title>
+  <meta name="description"
+    content="Chat with FarmPadi — the Pidgin English agricultural extension chatbot for Nasarawa State farmers.">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230D3B2A'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle'%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --cream: #F6F1E3;
+      --paper: #FFFDF5;
+      --ink: #132218;
+      --forest: #0D3B2A;
+      --deep: #08231A;
+      --leaf: #1C6B45;
+      --lime: #C9E96C;
+      --lime2: #E4F7A8;
+      --sun: #F2B33D;
+      --line: #10251B1f;
+      --muted: #5D6E63;
+      --font: "Avenir Next", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--font);
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+    }
+
+    header {
+      background: var(--forest);
+      color: #fff;
+      padding: .8rem 0;
+      flex: 0 0 auto;
+      box-shadow: 0 8px 30px -12px rgba(8, 35, 26, .5);
+      position: relative;
+      z-index: 3
+    }
+
+    .h-row {
+      width: min(920px, 94vw);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: .8rem
+    }
+
+    .h-ava {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--lime);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      flex: 0 0 auto
+    }
+
+    .h-title {
+      flex: 1;
+      min-width: 0
+    }
+
+    .h-title b {
+      font-size: 1.06rem;
+      display: block;
+      line-height: 1.1;
+      letter-spacing: -.01em
+    }
+
+    .h-title small {
+      font-size: .72rem;
+      color: #BFE3C9;
+      display: flex;
+      align-items: center;
+      gap: .35rem
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      display: inline-block
+    }
+
+    .status-dot.off {
+      background: #f5a623
+    }
+
+    .h-actions {
+      display: flex;
+      gap: .5rem;
+      align-items: center
+    }
+
+    .h-btn {
+      background: #ffffff14;
+      border: 1px solid #ffffff24;
+      color: #fff;
+      font-size: .74rem;
+      font-weight: 700;
+      padding: .45rem .8rem;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none
+    }
+
+    .h-btn:hover {
+      background: #ffffff26
+    }
+
+    .h-btn.active {
+      background: var(--lime);
+      color: var(--forest);
+      border-color: var(--lime)
+    }
+
+    main {
+      flex: 1;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+      padding: 1.4rem 0 1rem
+    }
+
+    .chat-col {
+      width: min(920px, 94vw);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem
+    }
+
+    .msg {
+      display: flex;
+      gap: .7rem;
+      max-width: 86%;
+      animation: msgIn .35s ease
+    }
+
+    @keyframes msgIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      flex-direction: row-reverse
+    }
+
+    .msg .ava {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      flex: 0 0 auto;
+      margin-top: 2px
+    }
+
+    .msg.user .ava {
+      background: var(--sun);
+      border-color: #00000012
+    }
+
+    .bubble {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      border-bottom-left-radius: 5px;
+      padding: .85rem 1.05rem;
+      font-size: .94rem;
+      line-height: 1.55;
+      box-shadow: 0 6px 18px -12px rgba(13, 59, 42, .3);
+      white-space: pre-wrap;
+      word-wrap: break-word
+    }
+
+    .msg.user .bubble {
+      background: var(--forest);
+      color: var(--cream);
+      border-color: transparent;
+      border-radius: 18px;
+      border-bottom-right-radius: 5px
+    }
+
+    .meta {
+      font-size: .64rem;
+      color: var(--muted);
+      margin-top: .35rem;
+      padding: 0 .2rem;
+      display: flex;
+      gap: .5rem;
+      align-items: center;
+      flex-wrap: wrap;
+      font-variant-numeric: tabular-nums
+    }
+
+    .meta .tag {
+      background: #1C6B4514;
+      border: 1px solid #1C6B4528;
+      color: var(--leaf);
+      padding: .1rem .45rem;
+      border-radius: 6px;
+      font-weight: 700
+    }
+
+    .meta time {
+      opacity: .8
+    }
+
+    .feedback {
+      display: flex;
+      gap: .4rem;
+      margin-top: .5rem;
+      padding: 0 .2rem;
+      align-items: center
+    }
+
+    .feedback span {
+      font-size: .68rem;
+      color: var(--muted);
+      font-weight: 600
+    }
+
+    .fb-btn {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: .78rem;
+      padding: .22rem .55rem;
+      cursor: pointer;
+      transition: transform .15s
+    }
+
+    .fb-btn:hover {
+      transform: scale(1.12)
+    }
+
+    .fb-btn.done {
+      background: var(--lime);
+      border-color: var(--leaf)
+    }
+
+    .fb-btn.dim {
+      opacity: .35;
+      pointer-events: none
+    }
+
+    .typing {
+      align-self: flex-start;
+      display: flex;
+      gap: .7rem;
+      max-width: 86%
+    }
+
+    .typing .tdots {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      border-bottom-left-radius: 5px;
+      padding: .9rem 1.05rem;
+      display: flex;
+      gap: 5px
+    }
+
+    .typing .tdots i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--leaf);
+      animation: bnc 1s infinite
+    }
+
+    .typing .tdots i:nth-child(2) {
+      animation-delay: .15s
+    }
+
+    .typing .tdots i:nth-child(3) {
+      animation-delay: .3s
+    }
+
+    @keyframes bnc {
+
+      0%,
+      100% {
+        transform: translateY(0);
+        opacity: .45
+      }
+
+      50% {
+        transform: translateY(-5px);
+        opacity: 1
+      }
+    }
+
+    .chips {
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap;
+      margin-top: .6rem;
+      padding-left: .2rem
+    }
+
+    .chip {
+      background: transparent;
+      border: 1.5px solid var(--leaf);
+      color: var(--leaf);
+      font-size: .78rem;
+      font-weight: 700;
+      padding: .42rem .85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all .18s;
+      font-family: var(--font)
+    }
+
+    .chip:hover {
+      background: var(--leaf);
+      color: #fff;
+      transform: translateY(-2px)
+    }
+
+    .offline-note {
+      align-self: center;
+      background: #FFF6D9;
+      border: 1px dashed #D9A62E;
+      color: #7A5B12;
+      font-size: .74rem;
+      padding: .5rem .9rem;
+      border-radius: 12px;
+      display: none;
+      max-width: 34rem;
+      text-align: center
+    }
+
+    .offline-note.show {
+      display: block
+    }
+
+    footer {
+      flex: 0 0 auto;
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      padding: .8rem 0 calc(.8rem + env(safe-area-inset-bottom))
+    }
+
+    .c-row {
+      width: min(920px, 94vw);
+      margin: 0 auto;
+      display: flex;
+      gap: .7rem;
+      align-items: flex-end
+    }
+
+    textarea {
+      flex: 1;
+      resize: none;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: .85rem 1rem;
+      font-family: var(--font);
+      font-size: .95rem;
+      background: #fff;
+      max-height: 120px;
+      line-height: 1.4;
+      outline: none;
+      transition: border-color .2s
+    }
+
+    textarea:focus {
+      border-color: var(--leaf)
+    }
+
+    .send {
+      width: 52px;
+      height: 52px;
+      border: none;
+      border-radius: 16px;
+      background: var(--forest);
+      color: var(--lime2);
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform .15s, background .2s;
+      flex: 0 0 auto
+    }
+
+    .send:hover {
+      transform: translateY(-2px) rotate(-4deg);
+      background: var(--leaf)
+    }
+
+    .send:disabled {
+      opacity: .4;
+      cursor: default;
+      transform: none
+    }
+
+    .disclaimer {
+      width: min(920px, 94vw);
+      margin: .5rem auto 0;
+      font-size: .66rem;
+      color: var(--muted);
+      text-align: center
+    }
+
+    @media(max-width:560px) {
+      .msg {
+        max-width: 96%
+      }
+
+      .typing {
+        max-width: 96%
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="h-row">
+      <div class="h-ava">🌱</div>
+      <div class="h-title">
+        <b>FarmPadi</b>
+        <small><span class="status-dot" id="statusDot"></span><span id="statusText">checking server…</span></small>
+      </div>
+      <div class="h-actions">
+        <button class="h-btn" id="metaToggle" title="Show intent, confidence and response time">⚙ meta</button>
+        <a class="h-btn" href="./" title="Back to landing page">← Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="chat-col" id="chat">
+      <div class="offline-note" id="offlineNote">
+        ⚠️ Server no dey reachable — you dey <b>offline demo mode</b>. Answers still correct (the engine dey run inside
+        your browser), but sessions no dey logged. To go online: run <code>npm install &amp;&amp; npm start</code>
+        inside the farmpadi folder, then open <code>http://localhost:3000/chat</code>.
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="c-row">
+      <textarea id="input" rows="1"
+        placeholder="Type your farm question for Pidgin… e.g. 'Which month I go plant maize?'" autofocus></textarea>
+      <button class="send" id="sendBtn" title="Send">➤</button>
+    </div>
+    <div class="disclaimer">FarmPadi na advisory demo — always follow chemical labels and confirm with your LGA
+      extension officer. FR-1–FR-7 · <span id="modeLabel">…</span></div>
+  </footer>
+
+  <script>
+    /* Injected by scripts/build.js — do not edit public/chat.html directly. */
+    window.FARMPADI_KB = { "meta": { "name": "FarmPadi Nasarawa Knowledge Base", "version": "1.0.0", "state": "Nasarawa State, Nigeria", "maintainers": ["Extension Officer (NADP)", "Project Team"], "note": "Curated from standard extension manuals and public advisories. Edit this file only - no code change needed (NFR-5)." }, "general": { "seasons": { "rainy": "April to October", "dry": "November to March", "text": "For Nasarawa, rain season na April to October. The time wey rain dey steady well well na May to September. Dry season na November to March, and harmattan dey enter around December to February. If you get river or well for your side (fadama), you fit still farm vegetables and rice for dry season with irrigation." }, "safety": "Any time you wan use chemical (herbicide, insecticide or pesticide), abeg read the label well, wear cover body - long sleeve, boot, glove and face cover. No eat or drink when you dey spray. Keep chemical far from children, animal and food. Wash your hand after you finish. If the label no clear to you, ask extension officer before you use am.", "extension": "You fit also waka go the Nasarawa Agricultural Development Programme (NADP) office for your LGA headquarters. Dem get extension agents wey fit visit farm, arrange improved seed and train farmers on new method.", "soil": "Nasarawa land na mostly guinea savanna soil. Before you plant, test your soil if you fit. Add compost or well-rotted manure make the soil strong. Rotate your crop every season - no plant the same crop for the same land every year, so disease and Striga no go build up.", "fallbackTips": "If you no sure, start small with wetin you get, follow planting calendar, and always use clean improved seed from trusted agro-dealer." }, "locations": ["lafia", "doma", "keffi", "akwanga", "karu", "keana", "kokona", "nasarawa", "nasarawa eggon", "eggon", "obi", "toto", "wamba", "awe", "mararaba", "masaka", "gitata", "panda", "garaku", "assakio", "ukyaa", "agwada"], "markets": ["Lafia Modern Market", "Doma Market", "Keffi Main Market", "Akwanga Market", "Mararaba Orange Market (Karu)", "Awe Market", "Nasarawa Eggon Market", "Gitata Market", "Assakio Market"], "crops": { "maize": { "id": "maize", "display": "Maize", "aliases": ["maize", "corn", "masara"], "emoji": "🌽", "summary": "Maize na one of the main crops for Nasarawa - e dey do well for almost all the LGA, from Lafia to Akwanga to Doma. If you do am well, you fit harvest 2 to 4 tonnes per hectare.", "plantingTime": "The best time to plant maize for Nasarawa na when rain don steady - around May to June for early maize. You fit still plant late maize July to early August, but no pass mid-August so the grain go fit dry before rain stop.", "howToPlant": ["Clear your land and make ridge or flat bed - maize like well-worked soil.", "Use improved seed like SAMMAZ or other drought-tolerant variety from trusted agro-dealer.", "Plant 2 seeds per hole, spacing na about 75cm between rows and 25cm inside the row (one step).", "Plant the seed 2 to 3cm deep, then cover am soft soft.", "After 1 to 2 weeks, check everywhere - where seed no germinate, plant another one sharp sharp.", "Weed your farm 2 to 3 weeks after planting, and again around 6 to 7 weeks - weed na maize number one enemy."], "fertiliser": "When e reach 1 to 2 weeks after planting, put NPK 15-15-15 (about 2 to 4 bags for one hectare). Then when the maize don reach your knee (around 3 to 4 weeks), top-dress with urea (1 to 2 bags per hectare). Put the fertiliser small distance from the stem, not on top the leaf, and do am when rain don fall or expect rain.", "pests": [{ "name": "Fall armyworm", "sign": "You go see hole for the leaf and something like sawdust (the worm poo) inside the leaf funnel. The worm dey hide inside the shoot.", "control": "Check your farm every morning, especially 2 to 4 weeks after planting. Handpick the worm early, or spray emamectin benzoate (like 5SG) direct inside the funnel. Plant early make the crop escape the worst attack." }, { "name": "Stem borer", "sign": "Small hole for the stem and the middle leaf go just dry die (dead heart).", "control": "Remove and burn affected plant. Spray recommended insecticide early. No leave maize residue for farm after harvest - bury or burn am." }, { "name": "Striga (witch weed)", "sign": "Purple flower weed near the maize and the maize go just yellow stunt even when fertiliser dey.", "control": "Plant Striga-tolerant maize variety, rotate with soybean or cowpea, and pull the Striga flower before e seed. No use same land for maize every year." }], "diseases": [{ "name": "Maize streak", "sign": "White-yellow line line go dey run along the leaf. Na leafhopper dey carry am.", "control": "Plant early and use resistant variety like SAMMAZ. Remove plant wey don get am badly." }, { "name": "Leaf rust and blight", "sign": "Brown powder spot (rust) or long brown patch (blight) for leaf.", "control": "Use resistant variety, plant with correct spacing make air dey enter, and spray recommended fungicide if e too much." }], "harvest": "Maize go ready around 90 to 120 days after planting. Harvest when the husk don brown and the grain hard - your nail no go fit enter am. Dry am well reach about 13 percent moisture before you bag am.", "storage": "Dry the grain well well first. Bag am with PICS hermetic bag or add preservative dust like actellic before you tie the bag, so weevil no go chop am. Keep the bag for dry store wey rat no dey.", "market": "You fit sell maize bag for Lafia Modern Market, Keffi, Doma, and Gitata. Feed mills and poultry people dey buy am well around Lafia and Keffi. Price dey low just after harvest (September to November) and dey rise by February to May - if you fit store am well, you go see better money.", "seasonCalendar": [0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0] }, "cassava": { "id": "cassava", "display": "Cassava", "aliases": ["cassava", "kasava", "akpu", "garri"], "emoji": "🥔", "summary": "Cassava na sure banker crop for Nasarawa - e dey tolerate poor soil and e no dey fear small drought. Na from am we dey get garri, fufu and starch.", "plantingTime": "Plant cassava when rain don steady - April to June na the best time for Nasarawa. You fit still plant up to August. No plant for heavy dry season unless you get how to water am.", "howToPlant": ["Clear and ridge your land - cassava like loose soil wey water fit pass.", "Get improved stem like TME 419, TMS 30572 or UMUCASS 37 from ADP or trusted source - no use stem from sick plant.", "Cut the stem 20 to 25cm long, with like 5 to 7 nodes.", "Plant with spacing 1 metre by 1 metre (10,000 stand for one hectare). Push the stem inside soil slant or straight, leave small outside.", "Weed 3 to 4 weeks after planting, and again around 8 to 12 weeks. After the leaf cover ground, weed no go too worry you again."], "fertiliser": "Cassava dey manage poor soil but e go do better if you put NPK 15-15-15 around 4 to 6 weeks after planting (about 2 bags per hectare). Scatter am round the plant, small distance from the stem. Compost or poultry waste sef dey help soil well.", "pests": [{ "name": "Cassava mealybug", "sign": "White cotton-like insect for the young leaf and shoot; the leaf go curl and stunt.", "control": "Use clean improved stem - na the main prevention. Dip stem for soapy water or recommended insecticide solution before planting. Encourage natural enemy by no spraying anyhow chemical." }, { "name": "Cassava green mite", "sign": "Small yellow dot dot for under the leaf, leaf go yellow and small; e worse for dry season.", "control": "Plant mite-tolerant variety, plant early so the crop establish before dry season, and keep the farm free of weed." }, { "name": "Grasshopper and cutting insect", "sign": "Dem dey chop the young leaf and stem after planting.", "control": "Farm hygiene, early planting and handpicking for small farm. Spray recommended insecticide if attack heavy." }], "diseases": [{ "name": "Cassava mosaic disease", "sign": "Yellow and green patch on the leaf, the leaf go twist small small and the plant go stunt.", "control": "Na whitefly dey spread am. Plant resistant variety like TME 419 or UMUCASS, and always use stem from plant wey no get the sign." }, { "name": "Cassava bacterial blight", "sign": "Water-soaked spot for leaf, the leaf go die and gum fit dey come out from stem.", "control": "Use clean stem, remove and burn affected plant, and rotate the land with other crop." }], "harvest": "Most variety go ready 9 to 12 months after planting; some take up to 15 months. The leaf go begin fall and the tuber go don fat. Harvest small small as you need am - you fit leave am for ground up to 18 to 24 months.", "storage": "Cassava tuber dey spoil quick - 2 to 3 days after you uproot am, e fit begin black. Process am to garri or fufu sharp sharp, or leave the rest for ground till you ready.", "market": "Garri dey sell well for Lafia Modern Market, Nasarawa Eggon, Akwanga and Mararaba. Plenty garri from Nasarawa dey even go Abuja. Yellow garri wey dem fry with correct oil dey price pass white garri. If you get processing machine near you, processing dey add better money to wetin you go sell.", "seasonCalendar": [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0] }, "yam": { "id": "yam", "display": "Yam", "aliases": ["yam", "doya"], "emoji": "🍠", "summary": "Yam na king crop for Nasarawa - places like Lafia, Doma, Awe and Keana dey produce yam wey dey reach Abuja and beyond.", "plantingTime": "The best time to plant yam for Nasarawa na February to April, just as rain dey start. Early planting make the yam establish well before heavy rain come.", "howToPlant": ["Choose land wey get deep loose soil - yam no like water-logged place.", "Make ridge or mound (heap) wey tall reach like 30 to 50cm.", "Use healthy yam sett of about 200 to 300 grams - you fit treat the cut side with wood ash make e no rot.", "Plant with spacing 1 metre by 1 metre, bury the sett about 5cm deep.", "Mulch the ridge with dry grass - e keep soil cool and hold moisture.", "Stake the yam with stick when the shoot come out so the vine go climb up.", "Weed 2 to 3 times before the vine cover the ground."], "fertiliser": "Yam dey like manure. Add well-rotted compost or animal dung for the ridge before planting. If your soil poor, you fit add NPK around 6 to 8 weeks after planting, put am round the plant small distance from the sett.", "pests": [{ "name": "Yam beetle", "sign": "The beetle dey bore hole enter the sett under ground, the young shoot go weak.", "control": "Treat sett with wood ash or recommended insecticide dust before planting. Early planting and mulching sef dey reduce the attack." }, { "name": "Termite", "sign": "Dem dey chop the sett and the vine go just dry.", "control": "No put fresh dung wey never rot for the ridge - e dey attract termite. Remove dead wood from the farm. Treat serious case with recommended termiticide." }, { "name": "Mealybug and scale (storage)", "sign": "White insect on tuber wey you don store.", "control": "Store only clean tuber wey no get wound, keep the barn airy, and check the tubers every month." }], "diseases": [{ "name": "Yam mosaic virus", "sign": "Green-yellow pattern for leaf, the plant go stunt and tuber go small.", "control": "Na sett dey carry am. Plant only sett from healthy plant and use resistant variety. Remove sick plant early." }, { "name": "Tuber rot", "sign": "The tuber go soft and dey smell, ata ata for inside.", "control": "Avoid wound when you dey harvest, no store wet or wounded yam, and arrange the barn make air dey flow." }, { "name": "Leaf spot (anthracnose)", "sign": "Brown-black spot for leaf, the vine fit die back for heavy rain time.", "control": "Use resistant variety, stake the yam well make air enter, and remove badly sick vine." }], "harvest": "Yam go mature around 8 to 10 months after planting (November to January for early planting). When the vine don dry yellow, e don ready. Harvest with care - wound na the beginning of rot. You fit do double harvest: pinch small early tuber and leave the rest make e grow again.", "storage": "Keep yam for barn wey shade and air plenty. Tie or arrange the tuber make dem no touch each other too much. Check am every two to three weeks, remove anyone wey begin rot.", "market": "Lafia, Awe, Doma and Keffi get strong yam market, and Nasarawa yam dey move go Abuja, Makurdi and Plateau. Yam price dey highest around May to July (lean season) and lowest at harvest time (December to February). If you get barn wey fine, storing to sell later fit pay you.", "seasonCalendar": [0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0] }, "rice": { "id": "rice", "display": "Rice", "aliases": ["rice", "shinkafa"], "emoji": "🌾", "summary": "Rice na money crop for Nasarawa - the fadama (lowland) areas of Doma, Nasarawa, Toto and Keana dey produce paddy rice well well, both for rain and irrigation season.", "plantingTime": "For rain-fed lowland rice, plant May to June when rain don steady. For dry season with irrigation, plant December to February. If na upland rice (NERICA), plant June to early July.", "howToPlant": ["Choose your land: lowland/fadama wey fit hold water, or upland field with good rain.", "For lowland, raise nursery first: soak seed overnight, broadcast am for nursery bed, and am go dey ready in 21 to 30 days.", "Transplant 2 to 3 seedlings per hole with spacing about 20cm by 20cm.", "For direct seeding, dibble or drill the seed for moist soil, thin am later.", "Keep 5 to 10cm water for the field for lowland rice - no let the field dry crack and no flood am pass.", "Weed 2 to 3 weeks after transplanting and again around 6 weeks."], "fertiliser": "Use improved variety like FARO 44, FARO 52, FARO 57 or FARO 66 - dem dey do well for Nassarawa. Apply NPK 15-15-15 at land preparation or 1 to 2 weeks after transplanting (about 2 to 4 bags per hectare). Then top-dress urea two times: at tillering (3 to 4 weeks) and when the rice wan begin form grain (panicle initiation).", "pests": [{ "name": "Stem borer and leaf folder", "sign": "White head (dry grain head) or folded leaf wey larva dey inside.", "control": "Remove and destroy affected tiller, keep the field bund clean of weed, and spray recommended insecticide at early sign. Resistant FARO varieties dey help too." }, { "name": "Bird (Quelea)", "sign": "Birds go gather chop the grain when e don mature.", "control": "Scare dem with noise, reflective tape or net for small farm. Plan harvest as community so the field no dey exposed for long." }, { "name": "African rice gall midge", "sign": "The shoot go dey like onion tube (silvershoot), no grain go form.", "control": "Plant early and together with your neighbours, use tolerant variety, and keep the field free of other grass wey dem like." }], "diseases": [{ "name": "Rice blast", "sign": "Diamond-shape spot with brown edge for leaf; e fit kill the neck wey carry grain.", "control": "Use resistant variety like FARO 52 or 57, no put too much urea, and spray tricyclazole if blast dey common for your area." }, { "name": "Bacterial leaf blight", "sign": "Water-soaked stripe from leaf tip, the leaf edge go yellow dry.", "control": "No move seedling from sick field, keep field drainage fine, and no injure the plant when you dey work." }, { "name": "Rice yellow mottle virus", "sign": "Yellow-orange leaf and stunted plant.", "control": "Remove and bury the sick plant early, control weed, and plant tolerant variety." }], "harvest": "Rice go ready around 100 to 140 days, October to December for rain-fed season. Harvest when like 80 percent of the grain don turn golden yellow. Cut am with sickle, tie am small small, and dry am before you thresh.", "storage": "Dry the paddy to about 12 to 14 percent moisture (grain go hard when you bite am), then bag am for clean dry place. No dry am direct for hot bare ground - spread tarpaulin. Protect am from rat and moisture make aflatoxin no enter.", "market": "You fit sell paddy for Doma, Lafia, Nasarawa Eggon and Assakio markets. Milled rice dey price pass paddy - if you fit join mill am, na better money. Big buyers and mills dey operate for Doma and Lafia axis. Dry season rice dey usually meet better price around May to August.", "seasonCalendar": [0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1] }, "soybean": { "id": "soybean", "display": "Soybean", "aliases": ["soybean", "soya bean", "soya beans", "soya", "wake soya"], "emoji": "🫛", "summary": "Soybean na the oil bean wey dey hot for Nasarawa - Doma, Lafia, Obi, Wamba and Awe get plenty producers, and buyers dey always dey find am.", "plantingTime": "Plant soybean from mid-June to July, when the rain don full ground. No plant too late pass early August, else the pod no go full well.", "howToPlant": ["Clear and make ridge or flat bed - soybean like soil wey fine.", "Use improved seed from ADP or agro-dealer. Old seed wey don stay plenty no go germinate well.", "Treat the seed with inoculant (rhizobium) before planting - e help the plant take make im own fertiliser from air.", "Plant 2 seeds per hole, spacing 50 to 60cm between rows and 5 to 10cm inside row.", "Weed 2 to 3 weeks after planting and again around 5 to 6 weeks - soybean no like competition at all at all."], "fertiliser": "Soybean no need plenty nitrogen - the inoculant dey help am make im own. If your soil poor, put single super phosphate (SSP) or NPK with low nitrogen for planting time (1 to 2 bags per hectare). The big secret na the inoculant - e cheap and e dey raise yield well.", "pests": [{ "name": "Aphid", "sign": "Small green insect under young leaf, the leaf go curl and sticky.", "control": "Check am early. Strong water spray fit knock dem down, or use recommended insecticide if dem plenty. Weed control dey help too." }, { "name": "Pod borer", "sign": "Caterpillar wey dey enter the pod chop the seed.", "control": "Scout from flowering time, handpick for small farm, or spray recommended insecticide at flowering if you see am." }, { "name": "Pod-sucking bug", "sign": "The pod go get small hole and the seed inside go shrivel.", "control": "Spray recommended insecticide at podding time and keep the farm free of weed host." }], "diseases": [{ "name": "Soybean rust", "sign": "Small tan-brown spot under the leaf, the leaf go yellow fall quick.", "control": "Plant early with resistant variety, and report am to extension officer quick - rust dey spread fast with wind." }, { "name": "Frog eye and bacterial pustule", "sign": "Round spot with brown edge (frog eye) or small raised yellow spot (pustule) for leaf.", "control": "Use clean seed, rotate your land, and spray fungicide if e heavy for wet season." }], "harvest": "Soybean go mature 100 to 120 days - October to November. When the leaf don fall and the pod don brown rattle, e don ready. Harvest quick so the pod no go shatter seed for ground.", "storage": "Dry the seed well well - soybean wey you store wet go heat and spoil. Bag am for cool dry place, put the bag on top wood make ground moisture no touch am. Check am regular for weevil and mold.", "market": "Soybean get strong market pass plenty crops: processors, feed mills and big buyers (like Olam and AFEX agents) dey operate for Lafia, Doma and Keffi axis. Price dey better around February to June than just after harvest. Clean dry grain dey attract better price - remove stone and dirt before you carry am go market.", "seasonCalendar": [0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0] }, "sorghum": { "id": "sorghum", "display": "Sorghum", "aliases": ["sorghum", "guinea corn", "guineacorn", "dawa", "guinea-con"], "emoji": "🌾", "summary": "Sorghum (guinea corn) na strong cereal wey dey survive wey maize fit fail - e dey tolerate heat and short rain, and dem dey use am for tuwo, pap and burukutu.", "plantingTime": "Plant sorghum June to July for Nasarawa when the rain don full. E like the main rain season and e go still manage if rain no too reach October.", "howToPlant": ["Clear and ridge the land - sorghum no like crowded weed at early stage.", "Use improved short variety like SAMSORG from ADP - e dey mature fast and e no dey lodge for wind.", "Plant 2 to 3 seeds per hole, spacing 75cm between rows and 30cm inside row.", "Thin to 2 strong seedlings per stand after 2 weeks.", "Weed 2 to 3 weeks after planting and again around 6 weeks.", "If na land wey Striga dey, use Striga-tolerant variety or rotate with legume first."], "fertiliser": "Put NPK 15-15-15 at planting or 1 week after (1 to 2 bags per hectare). You fit top-dress small urea at 4 to 6 weeks if the crop dey yellow and rain dey. No overdo am - too much nitrogen dey make am grow leaf instead of grain.", "pests": [{ "name": "Shoot fly", "sign": "The young plant middle leaf go just dry (dead heart) 1 to 3 weeks after planting.", "control": "Plant early and together as community - late plant dey suffer am pass. Remove and destroy affected plant. Seed treatment with recommended insecticide dey help." }, { "name": "Stem borer", "sign": "Hole for stem and tunnel wey the caterpillar dig inside.", "control": "Remove and burn affected stem. Plant early and keep field clean of wild sorghum grass." }, { "name": "Head bug and bird", "sign": "Bug dey suck the soft grain and bird (quelea) dey chop am when e mature.", "control": "Inspect the head from flowering, spray for head bug if dem plenty, and scare bird with noise or net. Harvest as community make bird no concentrate for one farm." }], "diseases": [{ "name": "Anthracnose", "sign": "Red-brown spot with dark edge for leaf and stem.", "control": "Use resistant variety, remove sick plant residue after harvest, and rotate the land." }, { "name": "Grain mold", "sign": "Black or pink powder for the grain head if rain catch am for maturity.", "control": "Choose compact-head less open variety wey fit dry fast, harvest quick when e ready, and dry the head well before you thresh." }, { "name": "Downy mildew", "sign": "White powder under the leaf and the shoot dey stunt.", "control": "Use clean treated seed, remove infected plant early, and no plant sorghum for the same land back to back." }], "harvest": "Sorghum go ready October to November, like 100 to 120 days after planting. When the grain don hard and e no dey dent when you press am, e don mature. Cut the head, dry am for sun 3 to 5 days, then thresh.", "storage": "Dry the grain reach 12 to 13 percent moisture. Bag with hermetic bag or treat small with preservative dust - weevil and moth like sorghum well. Keep am for dry ventilated store.", "market": "Sorghum dey sell for Lafia, Awe, Wamba and Nasarawa Eggon markets. Brewery and food people dey buy red sorghum small small, and burukutu brewers dey steady demand am. Price dey usually climb from February as grain scarce for village.", "seasonCalendar": [0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0] }, "groundnut": { "id": "groundnut", "display": "Groundnut", "aliases": ["groundnut", "peanut", "gyada", "granut", "granuts"], "emoji": "🥜", "summary": "Groundnut (peanut) dey do well for the light sandy soil of Nasarawa and e dey fix the soil with nitrogen for the next crop.", "plantingTime": "Plant groundnut May to July when rain dey steady. Early planting (May-June) dey escape rosette disease pass late one.", "howToPlant": ["Choose sandy-loam soil wey loose - groundnut pod need soft ground to enter.", "Use clean seed of improved variety like SAMNUT from agro-dealer. Shell am close to planting time, no too early.", "Plant 1 to 2 seeds per hole, 2 to 3cm deep, spacing 60 to 75cm between rows and 15 to 25cm inside row.", "Weed 2 to 3 weeks after planting and again at flowering - after the peg enter ground, stop to disturb the soil.", "Earth up small soil round the plant at flowering make the peg easy enter ground."], "fertiliser": "Groundnut no need plenty nitrogen - e dey make im own. If soil poor, add SSP single super phosphate or small NPK at planting. Put gypsum (calcium sulphate) for the row at flowering - calcium dey make the pod full well, na secret plenty farmers no know.", "pests": [{ "name": "Aphid (rosette vector)", "sign": "Small green insect under leaf; na dem dey bring rosette disease.", "control": "Plant early and at close spacing so the crop cover ground fast. Use tolerant variety. Spray insecticide only if aphid too plenty for young stage." }, { "name": "Termite and millipede", "sign": "Dem dey bore the pod under ground, the seed go spoil.", "control": "No use fresh manure wey never rot, harvest on time, and no leave dry grass heap for farm." }], "diseases": [{ "name": "Rosette", "sign": "The plant go just squat with bunchy small yellow leaf, no pod go form.", "control": "Na aphid dey spread am. Plant early, use rosette-tolerant variety, and keep the farm from volunteer groundnut plant." }, { "name": "Early and late leaf spot", "sign": "Round brown spot for leaf (some get yellow ring), the leaf go fall quick.", "control": "Rotate with cereal, remove old residue, space the crop well, and spray fungicide like mancozeb if the spot pass 3 weeks old plant." }, { "name": "Aflatoxin", "sign": "Mold for the nut wey you no go see but e dey poison body (e fit cause cancer and e dey stunt pikin growth).", "control": "Harvest on time, dry the pod quick and well, no dry am for bare ground, and throw away moldy or shrivel nut. Store am bone dry." }], "harvest": "Groundnut go ready 90 to 120 days - when the inside of the pod don dark line and most pod full. Lift am with hoe gentle, shake the soil, and dry the plant with pod face up for sun for some days.", "storage": "Dry the pod well (shake am - dry pod dey rattle), then bag am unshelled if you fit - shell dey protect am. No store groundnut wey don mold. Keep the store dry and airy.", "market": "You fit sell groundnut for Lafia, Keffi, Doma and Garaku markets. Oil people and snack makers dey steady buy am. Shelled clean nut dey price pass unshelled one. Price strong around February to May before new season reach.", "seasonCalendar": [0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0] }, "cowpea": { "id": "cowpea", "display": "Cowpea (Beans)", "aliases": ["cowpea", "beans", "wake", "black eyed pea", "black-eyed pea"], "emoji": "🫘", "summary": "Cowpea (wake/beans) na protein food wey every home need, and e dey follow correct rotation for any cereal farm.", "plantingTime": "For Nasarawa, the safest time to plant cowpea na July to mid-August - the late-season planting dey dodge the worst flower thrips wahala. Early planting fit April but pest go press am.", "howToPlant": ["Clear and ridge or plant flat - cowpea no too picky but e hate water-log.", "Use improved SAMPEA variety seed - dem dey mature fast and resist disease.", "Plant 2 seeds per hole, spacing 75cm between rows and 25 to 30cm inside row.", "Weed 2 weeks after planting - weed na young cowpea biggest enemy.", "If you dey plant after maize or sorghum, the leftover fertiliser go help am; no add nitrogen."], "fertiliser": "Cowpea dey make im own nitrogen from air, so no put urea or NPK with high nitrogen at all - e go make am grow leaf instead of pod. If soil poor, small SSP or wood ash na enough.", "pests": [{ "name": "Flower thrips", "sign": "Flower go just brown fall without forming pod; small tiny insect inside the flower.", "control": "Late planting (July-August) dey escape dem pass. Spray recommended insecticide once when flower bud show and again at full flower if dem still dey." }, { "name": "Maruca pod borer", "sign": "The caterpillar dey web the flower and young pod together and dey chop am.", "control": "Spray at flowering and again 2 weeks after if attack continue. Early planting for late-season crop dey help." }, { "name": "Weevil (storage)", "sign": "Small hole for the seed after you don store am some months and powder go dey inside bag.", "control": "Use PICS triple hermetic bag - na the surest way, no chemical need. Just make sure the seed bone dry before you bag am." }], "diseases": [{ "name": "Cowpea aphid-borne mosaic", "sign": "Mosaic pattern for leaf and stunt plant.", "control": "Use resistant SAMPEA variety, control aphid early, and remove sick plant." }, { "name": "Bacterial blight", "sign": "Water-soaked spot wey turn brown for leaf and stem.", "control": "Plant clean certified seed and no work the field when leaf wet." }], "harvest": "Cowpea go ready from 60 to 90 days depending on variety, October to December for late-season crop. Pick the dry pod regular - no wait till all don shatter.", "storage": "Dry the seed well well. Put am for PICS bag or any airtight container with small dried pepper or ash for the top - weevil no go near am. No store am near wet wall.", "market": "Cowpea dey sell any time - na household food. Lafia, Keffi, Doma and Mararaba markets always dey move am. Price dey peak around March to June. Clean grain without weevil hole dey price pass.", "seasonCalendar": [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0] } } };
+    window.FARMPADI_UTTERANCES = [{ "text": "haro", "intent": "greeting" }, { "text": "sannu", "intent": "greeting" }, { "text": "how far my padi", "intent": "greeting" }, { "text": "good morning o", "intent": "greeting" }, { "text": "good afternoon", "intent": "greeting" }, { "text": "good evening farmer friend", "intent": "greeting" }, { "text": "hello", "intent": "greeting" }, { "text": "hi how you dey", "intent": "greeting" }, { "text": "bawo ni", "intent": "greeting" }, { "text": "sannu da zuwa", "intent": "greeting" }, { "text": "how bodi", "intent": "greeting" }, { "text": "wetin dey happen", "intent": "greeting" }, { "text": "wetin you fit do for me", "intent": "help" }, { "text": "who you be sef", "intent": "help" }, { "text": "how you go take help my farm", "intent": "help" }, { "text": "which kind question i fit ask you", "intent": "help" }, { "text": "how i go take plant maize", "intent": "crop_cultivation" }, { "text": "show me how to grow cassava step by step", "intent": "crop_cultivation" }, { "text": "how person dey plant yam for ridge", "intent": "crop_cultivation" }, { "text": "wetin i go do to grow better rice", "intent": "crop_cultivation" }, { "text": "how i go take farm soybean for my land", "intent": "crop_cultivation" }, { "text": "abeg teach me how to plant sorghum", "intent": "crop_cultivation" }, { "text": "how dem dey plant groundnut", "intent": "crop_cultivation" }, { "text": "wetin be the correct spacing for maize", "intent": "crop_cultivation" }, { "text": "how far make i space my cassava stem", "intent": "crop_cultivation" }, { "text": "how deep i go bury yam sett", "intent": "crop_cultivation" }, { "text": "how many seed of beans i go put for one hole", "intent": "crop_cultivation" }, { "text": "wetin be the best way to prepare land for rice", "intent": "crop_cultivation" }, { "text": "how i go take do ridge for guinea corn", "intent": "crop_cultivation" }, { "text": "which kind soil soybean like", "intent": "crop_cultivation" }, { "text": "how i go take weed my maize farm", "intent": "crop_cultivation" }, { "text": "how many times i suppose weed cassava", "intent": "crop_cultivation" }, { "text": "how person dey take grow akpu well", "intent": "crop_cultivation" }, { "text": "how i go take raise rice nursery", "intent": "crop_cultivation" }, { "text": "teach me how to grow masara for nasarawa", "intent": "crop_cultivation" }, { "text": "how i go take plant groundnut make e full well", "intent": "crop_cultivation" }, { "text": "wetin i need before i start yam farming", "intent": "crop_cultivation" }, { "text": "how to cultivate soya beans step by step", "intent": "crop_cultivation" }, { "text": "insect dey chop my maize leaf wetin i go do", "intent": "pest_disease" }, { "text": "my maize get hole for the funnel na which worm be that", "intent": "pest_disease" }, { "text": "fall armyworm don enter my farm how i go fight am", "intent": "pest_disease" }, { "text": "which medicine i go spray for armyworm", "intent": "pest_disease" }, { "text": "my cassava leaf dey yellow and curl wetin be the problem", "intent": "pest_disease" }, { "text": "white insect dey my cassava shoot wetin e be", "intent": "pest_disease" }, { "text": "yam wey i store dey rot wetin cause am", "intent": "pest_disease" }, { "text": "termite dey kill my yam how i go stop dem", "intent": "pest_disease" }, { "text": "my rice leaf dey show brown powder spot", "intent": "pest_disease" }, { "text": "blast dey worry my rice wetin i go spray", "intent": "pest_disease" }, { "text": "bird dey chop my rice grain how i go drive dem", "intent": "pest_disease" }, { "text": "my soybean pod get hole hole inside", "intent": "pest_disease" }, { "text": "green insect full my soybean leaf", "intent": "pest_disease" }, { "text": "striga don catch my maize wetin i go do", "intent": "pest_disease" }, { "text": "my sorghum head dey mold black", "intent": "pest_disease" }, { "text": "small fly dey kill my guinea corn seedling", "intent": "pest_disease" }, { "text": "beans wey i store don get weevil hole", "intent": "pest_disease" }, { "text": "my cowpea flower dey fall without pod why", "intent": "pest_disease" }, { "text": "leaf spot dey my groundnut leaf wetin i go spray", "intent": "pest_disease" }, { "text": "my groundnut plant just dey squat with small yellow leaf", "intent": "pest_disease" }, { "text": "which month i go plant maize for lafia", "intent": "planting_calendar" }, { "text": "when be the best time to plant cassava", "intent": "planting_calendar" }, { "text": "which time yam planting dey start", "intent": "planting_calendar" }, { "text": "when rain season dey start for nasarawa", "intent": "planting_calendar" }, { "text": "i fit plant maize for november", "intent": "planting_calendar" }, { "text": "when i suppose plant rice for fadama", "intent": "planting_calendar" }, { "text": "which month good to plant soybean for doma", "intent": "planting_calendar" }, { "text": "best month to plant guinea corn na when", "intent": "planting_calendar" }, { "text": "rain don start i fit plant yam now", "intent": "planting_calendar" }, { "text": "i fit still plant cassava for august", "intent": "planting_calendar" }, { "text": "when maize season dey start for assakio", "intent": "planting_calendar" }, { "text": "which time be rice dry season planting", "intent": "planting_calendar" }, { "text": "when i go plant beans make pest no worry am", "intent": "planting_calendar" }, { "text": "best time to plant groundnut na which month", "intent": "planting_calendar" }, { "text": "how many month maize dey take before harvest", "intent": "planting_calendar" }, { "text": "when rice go ready for harvest", "intent": "planting_calendar" }, { "text": "how long cassava dey stay for ground", "intent": "planting_calendar" }, { "text": "which month yam dey mature", "intent": "planting_calendar" }, { "text": "which fertiliser good for maize", "intent": "input_guidance" }, { "text": "how many bag of npk i go use for one hectare of maize", "intent": "input_guidance" }, { "text": "when i go put urea for my maize", "intent": "input_guidance" }, { "text": "cassava need fertiliser at all", "intent": "input_guidance" }, { "text": "which manure good for yam", "intent": "input_guidance" }, { "text": "wetin be the best fertiliser for rice", "intent": "input_guidance" }, { "text": "how i go take do urea top dress for shinkafa", "intent": "input_guidance" }, { "text": "soybean need fertiliser or just inoculant", "intent": "input_guidance" }, { "text": "wetin be rhizobium inoculant for soya beans", "intent": "input_guidance" }, { "text": "which seed variety of maize i go buy", "intent": "input_guidance" }, { "text": "where i fit buy improved cassava stem for nasarawa", "intent": "input_guidance" }, { "text": "which herbicide i go use before i plant maize", "intent": "input_guidance" }, { "text": "how i go take treat seed before planting", "intent": "input_guidance" }, { "text": "fertiliser rate for sorghum na how many bag", "intent": "input_guidance" }, { "text": "how much dem dey sell bag of maize now", "intent": "market_guidance" }, { "text": "wetin be the price of yam for lafia market", "intent": "market_guidance" }, { "text": "where i fit sell my cassava", "intent": "market_guidance" }, { "text": "which market dey buy paddy rice for nasarawa", "intent": "market_guidance" }, { "text": "how i go take sell my soybean for better price", "intent": "market_guidance" }, { "text": "who dey buy sorghum for lafia", "intent": "market_guidance" }, { "text": "when be the best time to sell maize make price high", "intent": "market_guidance" }, { "text": "how much bag of garri dey cost now", "intent": "market_guidance" }, { "text": "where dem dey buy groundnut for keffi", "intent": "market_guidance" }, { "text": "i wan sell my yam where i go carry am go", "intent": "market_guidance" }, { "text": "price of beans now na how much", "intent": "market_guidance" }, { "text": "i fit store maize make price rise", "intent": "market_guidance" }, { "text": "how i go take find buyer for soybean for doma", "intent": "market_guidance" }, { "text": "which time yam price dey high pass", "intent": "market_guidance" }, { "text": "market wey dey near akwanga wey i fit sell rice", "intent": "market_guidance" }, { "text": "na processing or raw cassava pay pass", "intent": "market_guidance" }, { "text": "thank you my padi", "intent": "thanks" }, { "text": "tank you well well", "intent": "thanks" }, { "text": "god bless you o", "intent": "thanks" }, { "text": "i appreciate wetin you do", "intent": "thanks" }, { "text": "you too much abeg", "intent": "thanks" }, { "text": "na so e better thanks", "intent": "thanks" }, { "text": "i don learn thank you", "intent": "thanks" }, { "text": "ese o", "intent": "thanks" }, { "text": "bye bye", "intent": "goodbye" }, { "text": "i go come back later", "intent": "goodbye" }, { "text": "see you tomorrow", "intent": "goodbye" }, { "text": "good night", "intent": "goodbye" }, { "text": "make i dey go farm", "intent": "goodbye" }, { "text": "later my padi", "intent": "goodbye" }];
+  </script>
+  <script>
+    /**
+     * tokeniser.js — FR-2: Preprocess and tokenise farmer queries.
+     * UMD module: works in Node (server) and in the browser (offline demo mode).
+     *
+     * Handles Nigerian Pidgin spelling variants so that, e.g.
+     * "wetting", "wetin", "watin" all map to the same normal form.
+     */
+    (function (root, factory) {
+      if (typeof module === 'object' && module.exports) module.exports = factory();
+      else root.PidginTokeniser = factory();
+    })(typeof self !== 'undefined' ? self : this, function () {
+      'use strict';
+
+      /** Frequent Pidgin spelling variants -> canonical form. */
+      var VARIANTS = {
+        wetin: 'wetin', wetting: 'wetin', watin: 'wetin', weting: 'wetin', weti: 'wetin', whatin: 'wetin',
+        dey: 'dey', day: 'dey', de: 'dey',
+        abeg: 'abeg', beg: 'abeg',
+        howfa: 'how far', howfar: 'how far',
+        haw: 'how', hau: 'how',
+        wia: 'where', were: 'where', wher: 'where', wich: 'which', wichplace: 'which place',
+        una: 'una', u: 'you',
+        wan: 'want', oh: 'o',
+        dat: 'that', dis: 'this', dem: 'them',
+        padi: 'padi', padí: 'padi', frnd: 'friend',
+        tank: 'thank', tanks: 'thanks', tnk: 'thanks', tnx: 'thanks', tenk: 'thank',
+        gud: 'good', gd: 'good',
+        gow: 'go', goh: 'go',
+        knw: 'know', kno: 'know',
+        4: 'for', 2: 'to', wit: 'with',
+        bcos: 'because', cus: 'because', cos: 'because',
+        pls: 'please', plz: 'please',
+        nw: 'now', nau: 'now',
+        beta: 'better', betta: 'better',
+        wahala: 'wahala', palava: 'wahala',
+        smalll: 'small', smal: 'small',
+        kom: 'come', cam: 'come',
+        don: 'don', d0n: 'don',
+        makey: 'make', mak: 'make',
+        plantin: 'planting', plantng: 'planting',
+        farmr: 'farmer',
+        haro: 'hello', halo: 'hello', hlo: 'hello', ello: 'hello', helo: 'hello',
+        sannou: 'sannu', sanu: 'sannu',
+        shinkafa: 'rice', masara: 'maize', doya: 'yam', gyada: 'groundnut', wake: 'cowpea',
+        kasava: 'cassava',
+        fertilize: 'fertiliser', fertilizer: 'fertiliser', fertliser: 'fertiliser', fertlizer: 'fertiliser', fartelizer: 'fertiliser', manure: 'fertiliser',
+        cemical: 'chemical', kemical: 'chemical',
+        medcin: 'medicine', medecin: 'medicine',
+        agric: 'agriculture', agricul: 'agriculture',
+        extention: 'extension',
+        mont: 'month', mounth: 'month', munth: 'month',
+        harvast: 'harvest', arvest: 'harvest',
+        prise: 'price', pryce: 'price',
+        cel: 'sell', sel: 'sell',
+        byer: 'buyer',
+        stur: 'store', stor: 'store',
+        wosop: 'whats up',
+        pesiticide: 'pesticide', pestcide: 'pesticide',
+        inset: 'insect', insct: 'insect',
+        weevill: 'weevil', wevil: 'weevil',
+        turmite: 'termite', termit: 'termite',
+        catterpilar: 'caterpillar', catapila: 'caterpillar',
+        helthy: 'healthy', helth: 'health'
+      };
+
+      /** Very small stopword list — Pidgin function words carry little intent signal. */
+      var STOPWORDS = {
+        i: 1, me: 1, my: 1, you: 1, your: 1, we: 1, our: 1, am: 1, is: 1, be: 1, the: 1,
+        a: 1, an: 1, of: 1, on: 1, in: 1, at: 1, to: 1, and: 1, or: 1, if: 1, it: 1,
+        o: 1, sef: 1, sha: 1, too: 1, very: 1, just: 1, so: 1, but: 1, na: 1, ni: 1, e: 1,
+        abeg: 1, please: 1, make: 1, person: 1, fit: 1, sup: 1, eh: 1, ehhn: 1
+      };
+
+      /**
+       * Normalise raw text: lowercase, unify Pidgin variants, strip noise.
+       * @param {string} text
+       * @param {boolean} keepStopwords
+       * @returns {string[]}
+       */
+      function normalise(text) {
+        return String(text || '')
+          .toLowerCase()
+          .replace(/[’‘`]/g, "'")
+          .replace(/["“”]/g, ' ')
+          .replace(/([a-z])-([a-z])/g, '$1 $2')
+          .replace(/[^a-z0-9\s']/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      /**
+       * Tokenise + variant normalisation.
+       * @returns {string[]} canonical tokens (stopwords removed by default)
+       */
+      function tokenise(text, opts) {
+        opts = opts || {};
+        var keepStops = opts.keepStopwords === true;
+        var norm = normalise(text);
+        if (!norm) return [];
+        var out = [];
+        var raw = norm.split(' ');
+        for (var i = 0; i < raw.length; i++) {
+          var w = raw[i];
+          if (!w) continue;
+          if (Object.prototype.hasOwnProperty.call(VARIANTS, w)) w = VARIANTS[w];
+          // light stemming: strip common suffixes for fuzzy matching
+          w = w.replace(/(.{4,})(ing|ed|es|s)$/, function (m, stem) { return stem; });
+          if (!w) continue;
+          if (keepStops || !STOPWORDS[w]) out.push(w);
+        }
+        return out;
+      }
+
+      /**
+       * Tokenise preserving bigram phrases such as "how much", "good morning"
+       * (bigrams give the classifier strong intent cues).
+       */
+      function terms(text) {
+        var toks = tokenise(text);
+        var out = toks.slice();
+        for (var i = 0; i < toks.length - 1; i++) out.push(toks[i] + '_' + toks[i + 1]);
+        return out;
+      }
+
+      return { normalise: normalise, tokenise: tokenise, terms: terms, VARIANTS: VARIANTS };
+    });
+
+    /**
+     * classifier.js — FR-3: Classify the farming intent of a Pidgin query.
+     *
+     * Hybrid design (matches the theoretical framework in the thesis):
+     *   1. Statistical model — TF-IDF vectors (unigram + bigram terms) with a
+     *      Rocchio-style centroid per intent; cosine similarity scores the query.
+     *   2. Rule fallback/boost — domain keyword gazetteers nudge borderline cases.
+     * Queries below the confidence threshold route to `fallback`.
+     *
+     * UMD: used by the Express API and by the browser offline engine.
+     */
+    (function (root, factory) {
+      if (typeof module === 'object' && module.exports) {
+        module.exports = factory(require('./tokeniser'));
+      } else {
+        root.PidginClassifier = factory(root.PidginTokeniser);
+      }
+    })(typeof self !== 'undefined' ? self : this, function (T) {
+      'use strict';
+
+      /* Domain keyword gazetteers: intent -> {strong:[], weak:[]}
+         strong words are nearly unambiguous; weak words add support. */
+      var RULES = {
+        greeting: { strong: ['hello', 'sannu', 'morning', 'afternoon', 'evening', 'hi', 'far', 'hi_how', 'good_morning', 'good_afternoon', 'good_evening', 'bawo', 'bawo_ni'], weak: ['padi', 'bodi', 'happen'] },
+        help: { strong: ['who', 'help', 'question'], weak: ['wetin'] },
+        crop_cultivation: {
+          strong: ['how_to', 'grow', 'cultivate', 'spacing', 'space', 'deep', 'ridge', 'weed', 'weed_1', 'cultivation', 'nursery', 'land', 'prepare'],
+          weak: ['how', 'step', 'farm', 'soil', 'teach', 'show']
+        },
+        pest_disease: {
+          strong: ['insect', 'worm', 'armyworm', 'pest', 'disease', 'termite', 'weevil', 'striga', 'blast', 'mold', 'rot', 'rosette', 'mosaic', 'spot', 'chop', 'kill', 'caterpillar', 'bird', 'disease_1', 'curl', 'yellow'],
+          weak: ['spray', 'medicine', 'leaf', 'die', 'damage', 'attack', 'infection']
+        },
+        planting_calendar: {
+          strong: ['which_month', 'when', 'month', 'season', 'calendar', 'time', 'date'],
+          weak: ['start', 'ready', 'long', 'mature', 'november', 'december', 'january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october']
+        },
+        input_guidance: {
+          strong: ['fertiliser', 'npk', 'urea', 'fertilise', 'herbicide', 'inoculant', 'rhizobium', 'variety', 'seed_1', 'chemical_buy', 'agro'],
+          weak: ['seed', 'buy', 'input', 'rate', 'bag', 'treat', 'improved', 'stem']
+        },
+        market_guidance: {
+          strong: ['price', 'how_much', 'market', 'sell', 'buyer', 'cost', 'store'],
+          weak: ['money', 'high', 'low', 'demand', 'pay']
+        },
+        thanks: { strong: ['thank', 'thanks', 'bless', 'appreciate', 'ese'], weak: ['much', 'well_1'] },
+        goodbye: { strong: ['bye', 'later', 'night', 'tomorrow', 'go_farm'], weak: ['see', 'come'] }
+      };
+
+      function df(counts, term) { return counts[term] || 0; }
+
+      /**
+       * Train a classifier.
+       * @param {Array<{text:string,intent:string}>} utterances labelled training data
+       */
+      function createClassifier(utterances) {
+        var docs = [];           // per-utterance raw term-count maps
+        var docFreq = {};        // term -> # utterances containing it
+        var intentsSeen = {};
+
+        (utterances || []).forEach(function (u) {
+          var tset = {}, terms = T.terms(u.text);
+          terms.forEach(function (t) { tset[t] = (tset[t] || 0) + 1; });
+          Object.keys(tset).forEach(function (t) {
+            docFreq[t] = (docFreq[t] || 0) + 1;
+          });
+          docs.push({ intent: u.intent, terms: tset });
+          intentsSeen[u.intent] = true;
+        });
+
+        var N = docs.length || 1;
+        var idf = {};
+        Object.keys(docFreq).forEach(function (t) {
+          idf[t] = Math.log((1 + N) / (1 + docFreq[t])) + 1;
+        });
+
+        // Build per-intent centroid (Rocchio): average tf-idf vector per class.
+        var byIntent = {};
+        docs.forEach(function (d) {
+          if (!byIntent[d.intent]) byIntent[d.intent] = { vec: {}, n: 0 };
+          byIntent[d.intent].n++;
+          Object.keys(d.terms).forEach(function (t) {
+            var w = d.terms[t] * (idf[t] || 1);
+            byIntent[d.intent].vec[t] = (byIntent[d.intent].vec[t] || 0) + w;
+          });
+        });
+
+        var centroids = {};
+        Object.keys(byIntent).forEach(function (intent) {
+          var c = byIntent[intent], vec = {};
+          Object.keys(c.vec).forEach(function (t) { vec[t] = c.vec[t] / c.n; });
+          // precompute magnitude
+          var mag = 0;
+          Object.keys(vec).forEach(function (t) { mag += vec[t] * vec[t]; });
+          centroids[intent] = { vec: vec, mag: Math.sqrt(mag) };
+        });
+
+        function vectorize(text) {
+          var terms = T.terms(text), vec = {};
+          terms.forEach(function (t) {
+            vec[t] = (vec[t] || 0) + 1;
+          });
+          Object.keys(vec).forEach(function (t) { vec[t] = vec[t] * (idf[t] || 0.5); });
+          var mag = 0;
+          Object.keys(vec).forEach(function (t) { mag += vec[t] * vec[t]; });
+          return { vec: vec, mag: Math.sqrt(mag) };
+        }
+
+        function cosine(qv, cv) {
+          if (!qv.mag || !cv.mag) return 0;
+          var dot = 0;
+          Object.keys(qv.vec).forEach(function (t) {
+            if (cv.vec[t]) dot += qv.vec[t] * cv.vec[t];
+          });
+          return dot / (qv.mag * cv.mag);
+        }
+
+        /**
+         * Classify raw user text.
+         * @returns {{intent:string, confidence:number, scores:Object, matchedRules:Object}}
+         */
+        function classify(text) {
+          var qv = vectorize(text);
+          var scores = {};
+          Object.keys(centroids).forEach(function (intent) {
+            scores[intent] = cosine(qv, centroids[intent]);
+          });
+
+          // Rule boost: strong keyword hit adds +0.28, weak +0.10 (once per class)
+          var terms = T.terms(text);
+          var boosted = {};
+          terms.forEach(function (t) {
+            Object.keys(RULES).forEach(function (intent) {
+              if (typeof scores[intent] === 'undefined') return;
+              if (RULES[intent].strong.indexOf(t) !== -1) boosted[intent] = Math.max(boosted[intent] || 0, 0.28);
+              else if (RULES[intent].weak.indexOf(t) !== -1) boosted[intent] = (boosted[intent] || 0) + 0.10;
+            });
+          });
+          Object.keys(boosted).forEach(function (intent) {
+            scores[intent] = (scores[intent] || 0) + Math.min(boosted[intent], 0.48);
+          });
+
+          // Pick best
+          var best = null, bestScore = -1, second = -1;
+          Object.keys(scores).forEach(function (intent) {
+            var s = scores[intent];
+            if (s > bestScore) { second = bestScore; bestScore = s; best = intent; }
+            else if (s > second) second = s;
+          });
+
+          var hasRule = best && Object.prototype.hasOwnProperty.call(boosted, best);
+          var CONFIDENCE_FLOOR = 0.11;
+          var intent = best || 'fallback';
+          if (!best || (bestScore < CONFIDENCE_FLOOR && !hasRule)) intent = 'fallback';
+
+          // confidence: normalise winner vs runner-up a little
+          var confidence = bestScore;
+          if (intent !== 'fallback') {
+            confidence = Math.max(0, Math.min(1, bestScore + (bestScore - second) * 0.15));
+          } else {
+            confidence = 0;
+          }
+
+          return { intent: intent, confidence: confidence, scores: scores };
+        }
+
+        return {
+          classify: classify,
+          intents: Object.keys(centroids)
+        };
+      }
+
+      return { createClassifier: createClassifier, RULES: RULES };
+    });
+
+    /**
+     * entities.js — FR-4: Extract entities (crop, location, pest, month) from a query.
+     * Gazetteer (dictionary) approach: longest-match over variant-normalised text.
+     * Crop aliases come straight from the knowledge base, so new crops added to
+     * the KB automatically become extractable (NFR-5 modularity).
+     */
+    (function (root, factory) {
+      if (typeof module === 'object' && module.exports) {
+        module.exports = factory(require('./tokeniser'));
+      } else {
+        root.PidginEntities = factory(root.PidginTokeniser);
+      }
+    })(typeof self !== 'undefined' ? self : this, function (T) {
+      'use strict';
+
+      /* Extra crop spellings not stored as KB aliases (typos, vernacular). */
+      var EXTRA_CROP_ALIASES = {
+        maize: ['masa', 'mealie', 'mealies', 'corn'],
+        cassava: ['kasava', 'akpu'],
+        yam: ['nyami'],
+        rice: ['shinkafa'],
+        soybean: ['soya'],
+        sorghum: ['guinea corn', 'guineacorn', 'guinea-con', 'dawa'],
+        groundnut: ['peanut', 'gyada', 'granut', 'granuts', 'ground nut', 'groundnuts'],
+        cowpea: ['beans', 'wake', 'black eyed pea', 'blackeyed pea', 'cow pea', 'cowpeas']
+      };
+
+      var MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+
+      var PEST_TERMS = [
+        'armyworm', 'fall armyworm', 'stem borer', 'stemborer', 'shoot fly', 'leaf folder',
+        'mealybug', 'green mite', 'grasshopper', 'termite', 'aphid', 'pod borer',
+        'pod sucking bug', 'weevil', 'quelea', 'bird', 'striga', 'witch weed', 'thrips',
+        'maruca', 'beetle', 'yam beetle', 'millipede', 'leafhopper', 'gall midge',
+        'caterpillar', 'worm', 'insect', 'pest', 'whitefly', 'white fly'
+      ];
+
+      var DISEASE_TERMS = [
+        'blast', 'leaf spot', 'anthracnose', 'mosaic', 'rot', 'rust', 'blight',
+        'mold', 'rosette', 'streak', 'wilt', 'aflatoxin', 'mildew', 'pustule',
+        'yellow mottle', 'bacterial blight', 'disease'
+      ];
+
+      /**
+       * Build gazetteer from KB.
+       * @returns { {crops: Map(alias->cropId), } }
+       */
+      function buildGazetteer(kb) {
+        var crops = {};
+        Object.keys(kb.crops).forEach(function (id) {
+          var aliases = (kb.crops[id].aliases || []).concat(EXTRA_CROP_ALIASES[id] || []);
+          aliases.push(id, kb.crops[id].display.toLowerCase());
+          aliases.forEach(function (a) {
+            var k = T.normalise(a);
+            if (k) crops[k] = id;
+          });
+        });
+        var locations = {};
+        (kb.locations || []).forEach(function (loc) {
+          var k = T.normalise(loc);
+          if (k) locations[k] = loc;
+        });
+        var markets = {};
+        (kb.markets || []).forEach(function (m) {
+          var k = T.normalise(m);
+          if (k) markets[k] = m;
+        });
+        return { crops: crops, locations: locations, markets: markets };
+      }
+
+      /** Longest-match scan of normalised text against a phrase->value map. */
+      function scan(normalised, map) {
+        var found = {};
+        if (!normalised) return [];
+        var padded = ' ' + normalised + ' ';
+        Object.keys(map).forEach(function (phrase) {
+          var needle = ' ' + phrase + ' ';
+          if (padded.indexOf(needle) !== -1) found[map[phrase]] = true;
+          // tolerant: allow trailing s (plurals already stemmed mostly)
+        });
+        return Object.keys(found);
+      }
+
+      /**
+       * Extract entities.
+       * @param {string} text raw user text
+       * @returns {{crops:string[], locations:string[], pests:string[], diseases:string[], months:string[], markets:string[]}}
+       */
+      function extract(text, gaz) {
+        var norm = T.normalise(T.tokenise(text).join(' '));
+        var normRaw = T.normalise(text);
+        var use = normRaw + ' ' + norm; // both raw-normalised and stemmed views
+
+        var crops = scan(use, gaz.crops);
+        var locations = scan(normRaw, gaz.locations);
+        var markets = scan(normRaw, gaz.markets);
+
+        var pests = [];
+        PEST_TERMS.forEach(function (p) {
+          if ((' ' + use + ' ').indexOf(' ' + p + ' ') !== -1) pests.push(p);
+        });
+        var diseases = [];
+        DISEASE_TERMS.forEach(function (d) {
+          if ((' ' + use + ' ').indexOf(' ' + d + ' ') !== -1) diseases.push(d);
+        });
+        var months = [];
+        MONTHS.forEach(function (m) {
+          if ((' ' + normRaw + ' ').indexOf(' ' + m + ' ') !== -1) months.push(m);
+        });
+
+        return { crops: crops, locations: locations, pests: unique(pests), diseases: unique(diseases), months: months, markets: markets };
+      }
+
+      function unique(arr) {
+        var seen = {}, out = [];
+        arr.forEach(function (x) { if (!seen[x]) { seen[x] = 1; out.push(x); } });
+        return out;
+      }
+
+      return { buildGazetteer: buildGazetteer, extract: extract };
+    });
+
+    /**
+     * responder.js — FR-5 (retrieve advice from the Nasarawa knowledge base)
+     * and FR-6 (generate and return a response in Pidgin English).
+     *
+     * Template-based generation: KB facts are slotted into Pidgin templates,
+     * with light dialogue management (session context remembers the last crop
+     * discussed so short follow-ups like "which fertiliser good?" still work).
+     */
+    (function (root, factory) {
+      if (typeof module === 'object' && module.exports) {
+        module.exports = factory(require('./tokeniser'));
+      } else {
+        root.PidginResponder = factory(root.PidginTokeniser);
+      }
+    })(typeof self !== 'undefined' ? self : this, function (T) {
+      'use strict';
+
+      var GREETINGS = [
+        'Sannu! How you dey? Na me be FarmPadi, your farm padi for Nasarawa.',
+        'Haro! Welcome o. Na FarmPadi be this — I dey help farmers with better advice.',
+        'How far! FarmPadi dey for you. Ask me anything about your farm.'
+      ];
+
+      var THANKS = [
+        'You welcome well well! Anytime you need farm advice, I dey here.',
+        'No wahala at all! Na wetin I dey here for be that.',
+        'Glad say e help you! Beta harvest dey come your way, I sure.'
+      ];
+
+      var GOODBYES = [
+        'Bye bye! Make you go farm with fresh mind — I dey here anytime.',
+        'Later o! Beta harvest dey wait you. Ask me anything next time.',
+        'Safe! No forget say FarmPadi dey your corner for any farm question.'
+      ];
+
+      function pick(arr, ctx) {
+        ctx.__rng = (ctx.__rng || 0) + 1;
+        return arr[ctx.__rng % arr.length];
+      }
+
+      function listCrops(kb) {
+        return Object.keys(kb.crops).map(function (id) { return kb.crops[id].display; });
+      }
+
+      function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+      function bullets(steps) {
+        return steps.map(function (s, i) { return (i + 1) + ') ' + s; }).join('\n');
+      }
+
+      function pestLines(items, limit) {
+        return items.slice(0, limit || 3).map(function (p) {
+          return '• ' + p.name + ': ' + p.sign + ' Wetin to do: ' + p.control;
+        }).join('\n');
+      }
+
+      function diseaseLines(items, limit) {
+        return items.slice(0, limit || 2).map(function (p) {
+          return '• ' + p.name + ': ' + p.sign + ' Control: ' + p.control;
+        }).join('\n');
+      }
+
+      /**
+       * Find specific pest/disease entry inside a crop KB record.
+       */
+      function findPestInCrop(crop, terms) {
+        var all = (crop.pests || []).concat(crop.diseases || []);
+        for (var i = 0; i < terms.length; i++) {
+          var t = terms[i];
+          for (var j = 0; j < all.length; j++) {
+            if (all[j].name.toLowerCase().indexOf(t) !== -1) return all[j];
+          }
+        }
+        return null;
+      }
+
+      function makeHelp(kb) {
+        return 'I be Pidgin chatbot for agricultural extension — my work na to answer wetin concern farming for Nasarawa State.\n' +
+          'I know about these crops: ' + listCrops(kb).join(', ') + '.\n' +
+          'You fit ask me about:\n' +
+          '• How to take plant and grow any of the crops\n' +
+          '• The best time/month to plant (planting calendar)\n' +
+          '• Fertiliser, seed variety and other input matter\n' +
+          '• Pest and disease wahala and how to take control dem\n' +
+          '• Market matter — where and when to sell for better price\n' +
+          'Just type your question for Pidgin, e.g. "Which fertiliser good for maize?"';
+      }
+
+      function makeFallback(kb) {
+        return 'Hmm, I no too sure wetin you mean. I sabi farm matter pass — try ask me about ' +
+          listCrops(kb).slice(0, 4).join(', ') + ' and other crops wey we cover.\n' +
+          'For example: "Wetin be the best time to plant maize?" or "Which pest dey chop cassava leaf?"';
+      }
+
+      function monthWord(m) { return m.charAt(0).toUpperCase() + m.slice(1); }
+
+      /** Calendar answer with optional month entity ("i fit plant maize for november?"). */
+      function calendarCheck(crop, months) {
+        if (!months.length || !crop.seasonCalendar) return null;
+        var ok = [], bad = [];
+        months.forEach(function (m) {
+          var idx = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'].indexOf(m);
+          if (idx >= 0) (crop.seasonCalendar[idx] ? ok : bad).push(monthWord(m));
+        });
+        if (ok.length && !bad.length) {
+          return 'Yes — ' + ok.join(' and ') + ' dey inside the correct planting window for ' + crop.display.toLowerCase() + '.';
+        }
+        if (bad.length && !ok.length) {
+          return bad.join(' and ') + ' no fall inside the normal window o — ' + crop.plantingTime;
+        }
+        return 'Small small window dey: ' + ok.join(', ') + ' fit work, but ' + bad.join(', ') + ' tight. ' + crop.plantingTime;
+      }
+
+      /**
+       * Generate the reply.
+       * @param {Object} kb knowledge base
+       * @param {Object} res classifier result {intent, confidence}
+       * @param {Object} ent entities from entities.extract
+       * @param {Object} ctx session context (mutable): keeps lastCrop/lastIntent
+       * @returns {{text:string, suggestions:string[], contextUpdate:Object}}
+       */
+      function respond(kb, res, ent, ctx) {
+        ctx = ctx || {};
+        var intent = res.intent;
+        var crop = ent.crops.length ? kb.crops[ent.crops[0]] : (ctx.lastCrop ? kb.crops[ctx.lastCrop] : null);
+        var loc = ent.locations.length ? cap(ent.locations[0]) : null;
+        var sug = [];
+        var text = '';
+
+        function cropSugs(c) {
+          return [
+            'Which fertiliser good for ' + c.display.toLowerCase() + '?',
+            'Best time to plant ' + c.display.toLowerCase() + ' na when?',
+            'Which pest dey disturb ' + c.display.toLowerCase() + '?'
+          ];
+        }
+
+        switch (intent) {
+          case 'greeting':
+            text = pick(GREETINGS, ctx) + '\nYou fit ask me about planting time, pest wahala, fertiliser or market for yam, cassava, maize, rice, soybean, sorghum, groundnut and cowpea.';
+            sug = ['How I go take plant maize?', 'Which month I go plant rice?', 'How much dem dey sell bag of yam?'];
+            break;
+
+          case 'help':
+            text = makeHelp(kb);
+            sug = ['How I go take plant cassava?', 'Wetin be best fertiliser for maize?', 'Which time soybean season dey start?'];
+            break;
+
+          case 'crop_cultivation':
+            if (!crop) {
+              text = 'I fit teach you how to plant plenty crop o. Which one you wan grow — ' + listCrops(kb).join(', ') + '?';
+              sug = listCrops(kb).slice(0, 3).map(function (c) { return 'How I go take plant ' + c.toLowerCase() + '?'; });
+            } else {
+              text = cap(crop.display) + ' — ' + crop.summary + '\n\n' +
+                'Better na to plant am: ' + crop.plantingTime + '\n\n' +
+                'Steps to plant am:\n' + bullets(crop.howToPlant) +
+                '\n\nHarvest: ' + crop.harvest;
+              if (loc) text += '\n\nFor ' + loc + ' side: ' + kb.general.soil;
+              sug = cropSugs(crop);
+              ctx.lastCrop = crop.id;
+            }
+            break;
+
+          case 'planting_calendar': {
+            if (!crop) {
+              text = 'Na good question! For Nasarawa, ' + kb.general.seasons.text +
+                '\n\nTell me which crop you get for mind (maize, cassava, yam, rice, soybean, sorghum, groundnut or cowpea) and I go tell you the exact window.';
+              sug = listCrops(kb).slice(0, 3).map(function (c) { return 'Best time to plant ' + c.toLowerCase() + '?'; });
+            } else {
+              var check = calendarCheck(crop, ent.months);
+              text = cap(crop.display) + ' planting matter: ' + crop.plantingTime +
+                (check ? '\n\n' + check : '') +
+                '\n\nGeneral season talk: ' + kb.general.seasons.text +
+                '\n\nTime to mature: ' + crop.harvest;
+              if (loc) text += '\n\nFor ' + loc + ', follow the same calendar — just watch how rain take behave for your side.';
+              sug = cropSugs(crop);
+              ctx.lastCrop = crop.id;
+            }
+            break;
+          }
+
+          case 'input_guidance':
+            if (!crop) {
+              text = 'Input matter dey important well well. Which crop you wan buy input for — ' + listCrops(kb).join(', ') + '?\n\nAnd remember: ' + kb.general.safety;
+              sug = listCrops(kb).slice(0, 3).map(function (c) { return 'Which fertiliser good for ' + c.toLowerCase() + '?'; });
+            } else {
+              text = cap(crop.display) + ' input advice: ' + crop.fertiliser +
+                '\n\nSafety first: ' + kb.general.safety +
+                '\n\nWhere to get am: ' + kb.general.extension;
+              sug = cropSugs(crop);
+              ctx.lastCrop = crop.id;
+            }
+            break;
+
+          case 'pest_disease': {
+            if (crop && (ent.pests.length || ent.diseases.length)) {
+              var hit = findPestInCrop(crop, ent.pests.concat(ent.diseases));
+              if (hit) {
+                text = 'Na ' + hit.name + ' dey worry your ' + crop.display.toLowerCase() + ' be that o.\n\nHow you go know am: ' + hit.sign +
+                  '\n\nWetin you go do: ' + hit.control +
+                  '\n\nIf e pass your hand, ' + kb.general.extension;
+                sug = ['Which other pest dey worry ' + crop.display.toLowerCase() + '?', 'Which fertiliser good for ' + crop.display.toLowerCase() + '?'];
+                ctx.lastCrop = crop.id;
+                break;
+              }
+            }
+            if (!crop) {
+              text = 'Pest and disease fit spoil season if you no act fast. Which crop wey the wahala dey — ' + listCrops(kb).join(', ') + '?\n' +
+                'If you fit tell me the sign (yellow leaf, hole for leaf, rot, insect wey you see), I go point you to the exact cure.';
+              sug = ['Insect dey chop my maize leaf', 'My cassava leaf dey yellow', 'Weevil don enter my beans'];
+            } else {
+              text = cap(crop.display) + ' common wahala and their cure:\n' +
+                pestLines(crop.pests || [], 3) +
+                ((crop.diseases && crop.diseases.length) ? '\n\nDisease dem:\n' + diseaseLines(crop.diseases, 2) : '') +
+                '\n\nSafety: ' + kb.general.safety;
+              sug = cropSugs(crop);
+              ctx.lastCrop = crop.id;
+            }
+            break;
+          }
+
+          case 'market_guidance':
+            if (!crop) {
+              text = 'Market na where the money dey! Major Nasarawa markets na: ' + (kb.markets || []).slice(0, 5).join(', ') + '.\n' +
+                'Tell me which crop you wan sell and I go give you the correct gist.';
+              sug = listCrops(kb).slice(0, 3).map(function (c) { return 'Where I fit sell my ' + c.toLowerCase() + '?'; });
+            } else {
+              var timingNote = '';
+              if (/stor|keep|hold|wait|later/.test(T.normalise(ctx.__lastText || ''))) {
+                timingNote = '\nStorage matter: ' + crop.storage;
+              }
+              text = cap(crop.display) + ' market gist: ' + crop.market + timingNote;
+              if (loc) text += '\n\nSince you dey ' + loc + ', the nearest big markets na among: ' + (kb.markets || []).slice(0, 4).join(', ') + '.';
+              sug = cropSugs(crop);
+              ctx.lastCrop = crop.id;
+            }
+            break;
+
+          case 'thanks':
+            text = pick(THANKS, ctx);
+            sug = ['Wetin be the planting time for maize?', 'Which pest dey attack cassava?', 'How much soybean dey sell for Doma?'];
+            break;
+
+          case 'goodbye':
+            text = pick(GOODBYES, ctx);
+            sug = [];
+            break;
+
+          default:
+            text = makeFallback(kb);
+            sug = ['How I go take plant yam?', 'Which fertiliser good for maize?', 'Wetin you fit do?'];
+        }
+
+        return { text: text, suggestions: sug };
+      }
+
+      return { respond: respond, GREETINGS: GREETINGS, listCrops: listCrops };
+    });
+
+    /**
+     * engine.js — the full chatbot pipeline (one message in, one Pidgin reply out).
+     *
+     *   text -> tokenise (FR-2) -> classify intent (FR-3) -> extract entities (FR-4)
+     *        -> retrieve KB advice (FR-5) -> generate Pidgin reply (FR-6)
+     *
+     * Single engine instance serves every session; per-session dialogue context
+     * (last crop, last intent) is passed in and updated by reference.
+     *
+     * UMD: the Express server uses it for /api/message; the chat page uses the same
+     * code offline when the API is unreachable.
+     */
+    (function (root, factory) {
+      if (typeof module === 'object' && module.exports) {
+        module.exports = factory(
+          require('./tokeniser'),
+          require('./classifier'),
+          require('./entities'),
+          require('./responder')
+        );
+      } else {
+        root.FarmPadiEngine = factory(
+          root.PidginTokeniser, root.PidginClassifier, root.PidginEntities, root.PidginResponder
+        );
+      }
+    })(typeof self !== 'undefined' ? self : this, function (T, C, E, R) {
+      'use strict';
+
+      /**
+       * @param {Object} data { kb, utterances }
+       */
+      function createEngine(data) {
+        var kb = data.kb;
+        var gazetteer = E.buildGazetteer(kb);
+        var classifier = C.createClassifier(data.utterances);
+
+        /**
+         * Answer one farmer message.
+         * @param {string} text raw Pidgin query
+         * @param {Object} ctx per-session context (mutated in place)
+         * @returns {Object} { reply, intent, confidence, entities, suggestions, responseTimeMs }
+         */
+        function answer(text, ctx) {
+          ctx = ctx || {};
+          var start = (typeof performance !== 'undefined' ? performance : Date).now
+            ? (typeof performance !== 'undefined' ? performance.now() : Date.now())
+            : Date.now();
+
+          var clean = String(text || '').slice(0, 500);
+          ctx.__lastText = clean;
+
+          var cls = classifier.classify(clean);
+          var ent = E.extract(clean, gazetteer);
+          var gen = R.respond(kb, cls, ent, ctx);
+
+          var end = typeof performance !== 'undefined' ? performance.now() : Date.now();
+          return {
+            reply: gen.text,
+            intent: cls.intent,
+            confidence: Math.round(cls.confidence * 1000) / 1000,
+            entities: ent,
+            suggestions: gen.suggestions || [],
+            responseTimeMs: Math.max(1, Math.round(end - start))
+          };
+        }
+
+        return { answer: answer, kb: kb, classifier: classifier, gazetteer: gazetteer };
+      }
+
+      return { createEngine: createEngine };
+    });
+
+  </script>
+
+  <script>
+    (function () {
+      "use strict";
+      var chat = document.getElementById('chat'),
+        input = document.getElementById('input'),
+        sendBtn = document.getElementById('sendBtn'),
+        main = document.getElementById('main'),
+        dot = document.getElementById('statusDot'),
+        statusText = document.getElementById('statusText'),
+        modeLabel = document.getElementById('modeLabel'),
+        metaToggle = document.getElementById('metaToggle'),
+        offlineNote = document.getElementById('offlineNote');
+
+      /* ---------- state ---------- */
+      var sessionId = localStorage.getItem('fp_session');
+      if (!sessionId) { sessionId = (crypto.randomUUID ? crypto.randomUUID() : 's-' + Math.random().toString(36).slice(2) + Date.now()); localStorage.setItem('fp_session', sessionId); }
+      var online = false, busy = false, showMeta = true, msgIndex = 0;
+      var engine = null, ctx = {};
+
+      metaToggle.classList.toggle('active', showMeta);
+      metaToggle.onclick = function () {
+        showMeta = !showMeta; metaToggle.classList.toggle('active', showMeta);
+        document.querySelectorAll('.meta').forEach(function (m) { m.style.display = showMeta ? 'flex' : 'none'; });
+      };
+
+      function scrollDown() { main.scrollTop = main.scrollHeight; }
+      function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+      function nowTime() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+
+      /* ---------- rendering ---------- */
+      function addUser(text) {
+        var wrap = document.createElement('div'); wrap.className = 'msg user';
+        wrap.innerHTML = '<div class="ava">👨🏾‍🌾</div><div><div class="bubble">' + esc(text) + '</div><div class="meta" style="justify-content:flex-end"><time>' + nowTime() + '</time></div></div>';
+        chat.appendChild(wrap); scrollDown();
+      }
+
+      var typingEl = null;
+      function showTyping() {
+        typingEl = document.createElement('div'); typingEl.className = 'typing';
+        typingEl.innerHTML = '<div class="ava" style="width:36px;height:36px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:1.05rem">🌱</div><div class="tdots"><i></i><i></i><i></i></div>';
+        chat.appendChild(typingEl); scrollDown();
+      }
+      function hideTyping() { if (typingEl && typingEl.parentNode) typingEl.parentNode.removeChild(typingEl); typingEl = null; }
+
+      function addBot(data) {
+        hideTyping();
+        var idx = msgIndex++;
+        var wrap = document.createElement('div'); wrap.className = 'msg';
+        var entBits = [];
+        if (data.entities) {
+          data.entities.crops.forEach(function (c) { entBits.push('🌾 ' + c); });
+          data.entities.locations.forEach(function (l) { entBits.push('📍 ' + l); });
+          data.entities.pests.slice(0, 2).forEach(function (p) { entBits.push('🐛 ' + p); });
+        }
+        var meta = '<div class="meta" style="display:' + (showMeta ? 'flex' : 'none') + '">' +
+          '<span class="tag">' + esc(data.intent || '?') + '</span>' +
+          '<span>' + (Math.round((data.confidence || 0) * 100) + '% sure') + '</span>' +
+          '<span>⚡ ' + (data.responseTimeMs || 0) + 'ms</span>' +
+          (entBits.length ? '<span>' + entBits.join(' · ') + '</span>' : '') +
+          '<span class="tag" style="background:#00000008;border-color:#00000014;color:#667">' + (online ? 'api' : 'offline') + '</span>' +
+          '<time>' + nowTime() + '</time></div>';
+        wrap.innerHTML = '<div class="ava">🌱</div><div class="mcol" style="min-width:0"><div class="bubble">' + esc(data.reply) + '</div>' + meta + '</div>';
+        chat.appendChild(wrap);
+        var col = wrap.querySelector('.mcol');
+
+        /* feedback row (FR-7) */
+        if (data.intent !== 'goodbye') {
+          var fb = document.createElement('div'); fb.className = 'feedback';
+          fb.innerHTML = '<span>Dis answer help you?</span>';
+          var up = document.createElement('button'), down = document.createElement('button');
+          up.className = 'fb-btn'; up.textContent = '👍 E help'; down.className = 'fb-btn'; down.textContent = '👎 No help';
+          function sendFb(rating, mine, other) {
+            mine.classList.add('done'); other.classList.add('dim'); mine.disabled = other.disabled = true;
+            if (online) {
+              fetch('/api/feedback', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ sessionId: sessionId, messageIndex: idx, rating: rating })
+              }).catch(function () { });
+            } else {
+              var arr = JSON.parse(localStorage.getItem('fp_feedback') || '[]');
+              arr.push({ idx: idx, rating: rating, ts: Date.now() }); localStorage.setItem('fp_feedback', JSON.stringify(arr));
+            }
+          }
+          up.onclick = function () { sendFb('up', up, down); };
+          down.onclick = function () { sendFb('down', down, up); };
+          fb.appendChild(up); fb.appendChild(down);
+          col.appendChild(fb);
+        }
+
+        /* suggestion chips */
+        if (data.suggestions && data.suggestions.length) {
+          var chips = document.createElement('div'); chips.className = 'chips';
+          data.suggestions.forEach(function (s) {
+            var c = document.createElement('button'); c.className = 'chip'; c.textContent = s;
+            c.onclick = function () { send(s); };
+            chips.appendChild(c);
+          });
+          col.appendChild(chips);
+        }
+        scrollDown();
+      }
+
+      function addError(msg) {
+        hideTyping();
+        var wrap = document.createElement('div'); wrap.className = 'msg';
+        wrap.innerHTML = '<div class="ava">🌱</div><div><div class="bubble" style="border-color:#D9A62E;background:#FFF9E6">' + esc(msg) + '</div></div>';
+        chat.appendChild(wrap); scrollDown();
+      }
+
+      /* ---------- engine modes ---------- */
+      function askOnline(text) {
+        return fetch('/api/message', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sessionId: sessionId, text: text })
+        })
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function (res) { if (!res.ok) throw new Error(res.error || 'api error'); return res.data; });
+      }
+      function askOffline(text) {
+        if (!engine) engine = window.FarmPadiEngine.createEngine({ kb: window.FARMPADI_KB, utterances: window.FARMPADI_UTTERANCES });
+        return new Promise(function (resolve) {
+          setTimeout(function () { resolve(engine.answer(text, ctx)); }, 350 + Math.random() * 350);
+        });
+      }
+
+      function send(text) {
+        text = (text || '').trim(); if (!text || busy) return;
+        busy = true; sendBtn.disabled = true;
+        addUser(text); showTyping();
+        var ask = online ? askOnline : askOffline;
+        ask(text)
+          .then(addBot)
+          .catch(function (err) {
+            if (online) { /* server died mid-chat → drop to offline once */
+              online = false; setStatus();
+              offlineNote.classList.add('show');
+              askOffline(text).then(addBot).catch(function () { addError('Small wahala dey o — abeg try again.'); });
+            } else {
+              addError('Small wahala dey o — abeg try again. (' + err.message + ')');
+            }
+          })
+          .finally(function () { busy = false; sendBtn.disabled = false; input.focus(); });
+      }
+
+      /* ---------- composer ---------- */
+      function autosize() { input.style.height = 'auto'; input.style.height = Math.min(120, input.scrollHeight) + 'px'; }
+      input.addEventListener('input', autosize);
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); doSend(); }
+      });
+      sendBtn.onclick = doSend;
+      function doSend() { var t = input.value; input.value = ''; autosize(); send(t); }
+
+      function setStatus() {
+        dot.classList.toggle('off', !online);
+        statusText.textContent = online ? 'online · answers dey logged' : 'offline demo mode';
+        modeLabel.textContent = online ? 'Node.js + Express API' : 'in-browser engine (offline)';
+      }
+
+      /* ---------- boot: detect server, else offline engine ---------- */
+      function boot() {
+        var ctrl = new AbortController(); var t = setTimeout(function () { ctrl.abort(); }, 1800);
+        fetch('/api/health', { signal: ctrl.signal }).then(function (r) {
+          clearTimeout(t); online = r.ok;
+        }).catch(function () { online = false; }).finally(function () {
+          setStatus();
+          if (!online) offlineNote.classList.add('show');
+          /* greeting */
+          var greet = online ? askOnline('haro') : askOffline('haro');
+          showTyping();
+          greet.then(addBot).catch(function () { hideTyping(); });
+        });
+      }
+      boot();
+    })();
+  </script>
+</body>
+
+</html>

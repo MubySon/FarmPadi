@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>FarmPadi Chat — Ask am for Pidgin</title>
+  <meta name="description"
+    content="Chat with FarmPadi — the Pidgin English agricultural extension chatbot for Nasarawa State farmers.">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230D3B2A'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle'%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --cream: #F6F1E3;
+      --paper: #FFFDF5;
+      --ink: #132218;
+      --forest: #0D3B2A;
+      --deep: #08231A;
+      --leaf: #1C6B45;
+      --lime: #C9E96C;
+      --lime2: #E4F7A8;
+      --sun: #F2B33D;
+      --line: #10251B1f;
+      --muted: #5D6E63;
+      --font: "Avenir Next", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--font);
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+    }
+
+    header {
+      background: var(--forest);
+      color: #fff;
+      padding: .8rem 0;
+      flex: 0 0 auto;
+      box-shadow: 0 8px 30px -12px rgba(8, 35, 26, .5);
+      position: relative;
+      z-index: 3
+    }
+
+    .h-row {
+      width: min(920px, 94vw);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: .8rem
+    }
+
+    .h-ava {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--lime);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      flex: 0 0 auto
+    }
+
+    .h-title {
+      flex: 1;
+      min-width: 0
+    }
+
+    .h-title b {
+      font-size: 1.06rem;
+      display: block;
+      line-height: 1.1;
+      letter-spacing: -.01em
+    }
+
+    .h-title small {
+      font-size: .72rem;
+      color: #BFE3C9;
+      display: flex;
+      align-items: center;
+      gap: .35rem
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      display: inline-block
+    }
+
+    .status-dot.off {
+      background: #f5a623
+    }
+
+    .h-actions {
+      display: flex;
+      gap: .5rem;
+      align-items: center
+    }
+
+    .h-btn {
+      background: #ffffff14;
+      border: 1px solid #ffffff24;
+      color: #fff;
+      font-size: .74rem;
+      font-weight: 700;
+      padding: .45rem .8rem;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none
+    }
+
+    .h-btn:hover {
+      background: #ffffff26
+    }
+
+    .h-btn.active {
+      background: var(--lime);
+      color: var(--forest);
+      border-color: var(--lime)
+    }
+
+    main {
+      flex: 1;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+      padding: 1.4rem 0 1rem
+    }
+
+    .chat-col {
+      width: min(920px, 94vw);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem
+    }
+
+    .msg {
+      display: flex;
+      gap: .7rem;
+      max-width: 86%;
+      animation: msgIn .35s ease
+    }
+
+    @keyframes msgIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      flex-direction: row-reverse
+    }
+
+    .msg .ava {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      flex: 0 0 auto;
+      margin-top: 2px
+    }
+
+    .msg.user .ava {
+      background: var(--sun);
+      border-color: #00000012
+    }
+
+    .bubble {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      border-bottom-left-radius: 5px;
+      padding: .85rem 1.05rem;
+      font-size: .94rem;
+      line-height: 1.55;
+      box-shadow: 0 6px 18px -12px rgba(13, 59, 42, .3);
+      white-space: pre-wrap;
+      word-wrap: break-word
+    }
+
+    .msg.user .bubble {
+      background: var(--forest);
+      color: var(--cream);
+      border-color: transparent;
+      border-radius: 18px;
+      border-bottom-right-radius: 5px
+    }
+
+    .meta {
+      font-size: .64rem;
+      color: var(--muted);
+      margin-top: .35rem;
+      padding: 0 .2rem;
+      display: flex;
+      gap: .5rem;
+      align-items: center;
+      flex-wrap: wrap;
+      font-variant-numeric: tabular-nums
+    }
+
+    .meta .tag {
+      background: #1C6B4514;
+      border: 1px solid #1C6B4528;
+      color: var(--leaf);
+      padding: .1rem .45rem;
+      border-radius: 6px;
+      font-weight: 700
+    }
+
+    .meta time {
+      opacity: .8
+    }
+
+    .feedback {
+      display: flex;
+      gap: .4rem;
+      margin-top: .5rem;
+      padding: 0 .2rem;
+      align-items: center
+    }
+
+    .feedback span {
+      font-size: .68rem;
+      color: var(--muted);
+      font-weight: 600
+    }
+
+    .fb-btn {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: .78rem;
+      padding: .22rem .55rem;
+      cursor: pointer;
+      transition: transform .15s
+    }
+
+    .fb-btn:hover {
+      transform: scale(1.12)
+    }
+
+    .fb-btn.done {
+      background: var(--lime);
+      border-color: var(--leaf)
+    }
+
+    .fb-btn.dim {
+      opacity: .35;
+      pointer-events: none
+    }
+
+    .typing {
+      align-self: flex-start;
+      display: flex;
+      gap: .7rem;
+      max-width: 86%
+    }
+
+    .typing .tdots {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      border-bottom-left-radius: 5px;
+      padding: .9rem 1.05rem;
+      display: flex;
+      gap: 5px
+    }
+
+    .typing .tdots i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--leaf);
+      animation: bnc 1s infinite
+    }
+
+    .typing .tdots i:nth-child(2) {
+      animation-delay: .15s
+    }
+
+    .typing .tdots i:nth-child(3) {
+      animation-delay: .3s
+    }
+
+    @keyframes bnc {
+
+      0%,
+      100% {
+        transform: translateY(0);
+        opacity: .45
+      }
+
+      50% {
+        transform: translateY(-5px);
+        opacity: 1
+      }
+    }
+
+    .chips {
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap;
+      margin-top: .6rem;
+      padding-left: .2rem
+    }
+
+    .chip {
+      background: transparent;
+      border: 1.5px solid var(--leaf);
+      color: var(--leaf);
+      font-size: .78rem;
+      font-weight: 700;
+      padding: .42rem .85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all .18s;
+      font-family: var(--font)
+    }
+
+    .chip:hover {
+      background: var(--leaf);
+      color: #fff;
+      transform: translateY(-2px)
+    }
+
+    .offline-note {
+      align-self: center;
+      background: #FFF6D9;
+      border: 1px dashed #D9A62E;
+      color: #7A5B12;
+      font-size: .74rem;
+      padding: .5rem .9rem;
+      border-radius: 12px;
+      display: none;
+      max-width: 34rem;
+      text-align: center
+    }
+
+    .offline-note.show {
+      display: block
+    }
+
+    footer {
+      flex: 0 0 auto;
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      padding: .8rem 0 calc(.8rem + env(safe-area-inset-bottom))
+    }
+
+    .c-row {
+      width: min(920px, 94vw);
+      margin: 0 auto;
+      display: flex;
+      gap: .7rem;
+      align-items: flex-end
+    }
+
+    textarea {
+      flex: 1;
+      resize: none;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: .85rem 1rem;
+      font-family: var(--font);
+      font-size: .95rem;
+      background: #fff;
+      max-height: 120px;
+      line-height: 1.4;
+      outline: none;
+      transition: border-color .2s
+    }
+
+    textarea:focus {
+      border-color: var(--leaf)
+    }
+
+    .send {
+      width: 52px;
+      height: 52px;
+      border: none;
+      border-radius: 16px;
+      background: var(--forest);
+      color: var(--lime2);
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform .15s, background .2s;
+      flex: 0 0 auto
+    }
+
+    .send:hover {
+      transform: translateY(-2px) rotate(-4deg);
+      background: var(--leaf)
+    }
+
+    .send:disabled {
+      opacity: .4;
+      cursor: default;
+      transform: none
+    }
+
+    .disclaimer {
+      width: min(920px, 94vw);
+      margin: .5rem auto 0;
+      font-size: .66rem;
+      color: var(--muted);
+      text-align: center
+    }
+
+    @media(max-width:560px) {
+      .msg {
+        max-width: 96%
+      }
+
+      .typing {
+        max-width: 96%
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="h-row">
+      <div class="h-ava">🌱</div>
+      <div class="h-title">
+        <b>FarmPadi</b>
+        <small><span class="status-dot" id="statusDot"></span><span id="statusText">checking server…</span></small>
+      </div>
+      <div class="h-actions">
+        <button class="h-btn" id="metaToggle" title="Show intent, confidence and response time">⚙ meta</button>
+        <a class="h-btn" href="./" title="Back to landing page">← Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="chat-col" id="chat">
+      <div class="offline-note" id="offlineNote">
+        ⚠️ Server no dey reachable — you dey <b>offline demo mode</b>. Answers still correct (the engine dey run inside
+        your browser), but sessions no dey logged. To go online: run <code>npm install &amp;&amp; npm start</code>
+        inside the farmpadi folder, then open <code>http://localhost:3000/chat</code>.
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="c-row">
+      <textarea id="input" rows="1"
+        placeholder="Type your farm question for Pidgin… e.g. 'Which month I go plant maize?'" autofocus></textarea>
+      <button class="send" id="sendBtn" title="Send">➤</button>
+    </div>
+    <div class="disclaimer">FarmPadi na advisory demo — always follow chemical labels and confirm with your LGA
+      extension officer. FR-1–FR-7 · <span id="modeLabel">…</span></div>
+  </footer>
+
+  <!--INJECT:ENGINE-->
+
+  <script>
+    (function () {
+      "use strict";
+      var chat = document.getElementById('chat'),
+        input = document.getElementById('input'),
+        sendBtn = document.getElementById('sendBtn'),
+        main = document.getElementById('main'),
+        dot = document.getElementById('statusDot'),
+        statusText = document.getElementById('statusText'),
+        modeLabel = document.getElementById('modeLabel'),
+        metaToggle = document.getElementById('metaToggle'),
+        offlineNote = document.getElementById('offlineNote');
+
+      /* ---------- state ---------- */
+      var sessionId = localStorage.getItem('fp_session');
+      if (!sessionId) { sessionId = (crypto.randomUUID ? crypto.randomUUID() : 's-' + Math.random().toString(36).slice(2) + Date.now()); localStorage.setItem('fp_session', sessionId); }
+      var online = false, busy = false, showMeta = true, msgIndex = 0;
+      var engine = null, ctx = {};
+
+      metaToggle.classList.toggle('active', showMeta);
+      metaToggle.onclick = function () {
+        showMeta = !showMeta; metaToggle.classList.toggle('active', showMeta);
+        document.querySelectorAll('.meta').forEach(function (m) { m.style.display = showMeta ? 'flex' : 'none'; });
+      };
+
+      function scrollDown() { main.scrollTop = main.scrollHeight; }
+      function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+      function nowTime() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+
+      /* ---------- rendering ---------- */
+      function addUser(text) {
+        var wrap = document.createElement('div'); wrap.className = 'msg user';
+        wrap.innerHTML = '<div class="ava">👨🏾‍🌾</div><div><div class="bubble">' + esc(text) + '</div><div class="meta" style="justify-content:flex-end"><time>' + nowTime() + '</time></div></div>';
+        chat.appendChild(wrap); scrollDown();
+      }
+
+      var typingEl = null;
+      function showTyping() {
+        typingEl = document.createElement('div'); typingEl.className = 'typing';
+        typingEl.innerHTML = '<div class="ava" style="width:36px;height:36px;border-radius:12px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:1.05rem">🌱</div><div class="tdots"><i></i><i></i><i></i></div>';
+        chat.appendChild(typingEl); scrollDown();
+      }
+      function hideTyping() { if (typingEl && typingEl.parentNode) typingEl.parentNode.removeChild(typingEl); typingEl = null; }
+
+      function addBot(data) {
+        hideTyping();
+        var idx = msgIndex++;
+        var wrap = document.createElement('div'); wrap.className = 'msg';
+        var entBits = [];
+        if (data.entities) {
+          data.entities.crops.forEach(function (c) { entBits.push('🌾 ' + c); });
+          data.entities.locations.forEach(function (l) { entBits.push('📍 ' + l); });
+          data.entities.pests.slice(0, 2).forEach(function (p) { entBits.push('🐛 ' + p); });
+        }
+        var meta = '<div class="meta" style="display:' + (showMeta ? 'flex' : 'none') + '">' +
+          '<span class="tag">' + esc(data.intent || '?') + '</span>' +
+          '<span>' + (Math.round((data.confidence || 0) * 100) + '% sure') + '</span>' +
+          '<span>⚡ ' + (data.responseTimeMs || 0) + 'ms</span>' +
+          (entBits.length ? '<span>' + entBits.join(' · ') + '</span>' : '') +
+          '<span class="tag" style="background:#00000008;border-color:#00000014;color:#667">' + (online ? 'api' : 'offline') + '</span>' +
+          '<time>' + nowTime() + '</time></div>';
+        wrap.innerHTML = '<div class="ava">🌱</div><div class="mcol" style="min-width:0"><div class="bubble">' + esc(data.reply) + '</div>' + meta + '</div>';
+        chat.appendChild(wrap);
+        var col = wrap.querySelector('.mcol');
+
+        /* feedback row (FR-7) */
+        if (data.intent !== 'goodbye') {
+          var fb = document.createElement('div'); fb.className = 'feedback';
+          fb.innerHTML = '<span>Dis answer help you?</span>';
+          var up = document.createElement('button'), down = document.createElement('button');
+          up.className = 'fb-btn'; up.textContent = '👍 E help'; down.className = 'fb-btn'; down.textContent = '👎 No help';
+          function sendFb(rating, mine, other) {
+            mine.classList.add('done'); other.classList.add('dim'); mine.disabled = other.disabled = true;
+            if (online) {
+              fetch('/api/feedback', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ sessionId: sessionId, messageIndex: idx, rating: rating })
+              }).catch(function () { });
+            } else {
+              var arr = JSON.parse(localStorage.getItem('fp_feedback') || '[]');
+              arr.push({ idx: idx, rating: rating, ts: Date.now() }); localStorage.setItem('fp_feedback', JSON.stringify(arr));
+            }
+          }
+          up.onclick = function () { sendFb('up', up, down); };
+          down.onclick = function () { sendFb('down', down, up); };
+          fb.appendChild(up); fb.appendChild(down);
+          col.appendChild(fb);
+        }
+
+        /* suggestion chips */
+        if (data.suggestions && data.suggestions.length) {
+          var chips = document.createElement('div'); chips.className = 'chips';
+          data.suggestions.forEach(function (s) {
+            var c = document.createElement('button'); c.className = 'chip'; c.textContent = s;
+            c.onclick = function () { send(s); };
+            chips.appendChild(c);
+          });
+          col.appendChild(chips);
+        }
+        scrollDown();
+      }
+
+      function addError(msg) {
+        hideTyping();
+        var wrap = document.createElement('div'); wrap.className = 'msg';
+        wrap.innerHTML = '<div class="ava">🌱</div><div><div class="bubble" style="border-color:#D9A62E;background:#FFF9E6">' + esc(msg) + '</div></div>';
+        chat.appendChild(wrap); scrollDown();
+      }
+
+      /* ---------- engine modes ---------- */
+      function askOnline(text) {
+        return fetch('/api/message', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sessionId: sessionId, text: text })
+        })
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function (res) { if (!res.ok) throw new Error(res.error || 'api error'); return res.data; });
+      }
+      function askOffline(text) {
+        if (!engine) engine = window.FarmPadiEngine.createEngine({ kb: window.FARMPADI_KB, utterances: window.FARMPADI_UTTERANCES });
+        return new Promise(function (resolve) {
+          setTimeout(function () { resolve(engine.answer(text, ctx)); }, 350 + Math.random() * 350);
+        });
+      }
+
+      function send(text) {
+        text = (text || '').trim(); if (!text || busy) return;
+        busy = true; sendBtn.disabled = true;
+        addUser(text); showTyping();
+        var ask = online ? askOnline : askOffline;
+        ask(text)
+          .then(addBot)
+          .catch(function (err) {
+            if (online) { /* server died mid-chat → drop to offline once */
+              online = false; setStatus();
+              offlineNote.classList.add('show');
+              askOffline(text).then(addBot).catch(function () { addError('Small wahala dey o — abeg try again.'); });
+            } else {
+              addError('Small wahala dey o — abeg try again. (' + err.message + ')');
+            }
+          })
+          .finally(function () { busy = false; sendBtn.disabled = false; input.focus(); });
+      }
+
+      /* ---------- composer ---------- */
+      function autosize() { input.style.height = 'auto'; input.style.height = Math.min(120, input.scrollHeight) + 'px'; }
+      input.addEventListener('input', autosize);
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); doSend(); }
+      });
+      sendBtn.onclick = doSend;
+      function doSend() { var t = input.value; input.value = ''; autosize(); send(t); }
+
+      function setStatus() {
+        dot.classList.toggle('off', !online);
+        statusText.textContent = online ? 'online · answers dey logged' : 'offline demo mode';
+        modeLabel.textContent = online ? 'Node.js + Express API' : 'in-browser engine (offline)';
+      }
+
+      /* ---------- boot: detect server, else offline engine ---------- */
+      function boot() {
+        var ctrl = new AbortController(); var t = setTimeout(function () { ctrl.abort(); }, 1800);
+        fetch('/api/health', { signal: ctrl.signal }).then(function (r) {
+          clearTimeout(t); online = r.ok;
+        }).catch(function () { online = false; }).finally(function () {
+          setStatus();
+          if (!online) offlineNote.classList.add('show');
+          /* greeting */
+          var greet = online ? askOnline('haro') : askOffline('haro');
+          showTyping();
+          greet.then(addBot).catch(function () { hideTyping(); });
+        });
+      }
+      boot();
+    })();
+  </script>
+</body>
+
+</html>

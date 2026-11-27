@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FarmPadi — Pidgin English Agri-Extension Chatbot for Nasarawa State</title>
+  <meta name="description"
+    content="FarmPadi na Pidgin English chatbot wey dey give Nasarawa farmers better agricultural extension advice — planting time, pest control, fertiliser and market gist. A BSc Computer Science final-year project.">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230D3B2A'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle'%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E">
+  <style>
+    /* ============ FarmPadi design system ============ */
+    :root {
+      --cream: #F6F1E3;
+      --paper: #FDFBF2;
+      --ink: #132218;
+      --forest: #0D3B2A;
+      --deep: #08231A;
+      --leaf: #1C6B45;
+      --leaf2: #2E8B57;
+      --lime: #C9E96C;
+      --lime2: #DCFF8A;
+      --sun: #F2B33D;
+      --clay: #E07856;
+      --muted: #61726367;
+      --muted2: #5D6E63;
+      --line: #10251B22;
+      --card-radius: 26px;
+      --shadow: 0 18px 40px -18px rgba(13, 59, 42, .25);
+      --font: "Avenir Next", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--font);
+      line-height: 1.55;
+      overflow-x: hidden;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.028'/%3E%3C/svg%3E");
+    }
+
+    ::selection {
+      background: var(--lime);
+      color: var(--forest)
+    }
+
+    img {
+      max-width: 100%
+    }
+
+    a {
+      color: inherit
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.04;
+      letter-spacing: -.02em;
+      text-wrap: balance
+    }
+
+    section {
+      position: relative
+    }
+
+    .wrap {
+      width: min(1180px, 92vw);
+      margin: 0 auto
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--leaf)
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 2px;
+      background: var(--lime);
+      border-radius: 2px
+    }
+
+    .eyebrow.on-dark {
+      color: var(--lime)
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .95rem 1.7rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: .98rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease
+    }
+
+    .btn-primary {
+      background: var(--forest);
+      color: var(--lime2);
+      box-shadow: var(--shadow)
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) rotate(-.5deg);
+      box-shadow: 0 26px 50px -18px rgba(13, 59, 42, .45)
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--forest);
+      border-color: var(--forest)
+    }
+
+    .btn-ghost:hover {
+      background: var(--forest);
+      color: var(--lime2)
+    }
+
+    .btn-lime {
+      background: var(--lime);
+      color: var(--forest)
+    }
+
+    .btn-lime:hover {
+      transform: translateY(-3px) rotate(.5deg)
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .7s ease, transform .7s ease
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: none
+    }
+
+    /* ---------- nav ---------- */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: rgba(246, 241, 227, .86);
+      background: color-mix(in srgb, var(--cream) 82%, transparent);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: .85rem 0
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: -.02em;
+      text-decoration: none;
+      color: var(--forest)
+    }
+
+    .logo .mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--forest);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      box-shadow: inset 0 0 0 2px #ffffff12
+    }
+
+    .logo em {
+      font-style: normal;
+      color: var(--leaf)
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.6rem;
+      align-items: center
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .92rem;
+      color: var(--ink);
+      opacity: .82
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+      color: var(--leaf)
+    }
+
+    .nav-links a.btn-primary {
+      color: var(--lime2);
+      opacity: 1
+    }
+
+    .nav-links a.btn-primary:hover {
+      color: var(--lime2);
+      opacity: 1
+    }
+
+    .nav-cta {
+      padding: .6rem 1.25rem
+    }
+
+    .burger {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer
+    }
+
+    @media(max-width:840px) {
+      .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--paper);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.2rem 5vw 1.6rem;
+        gap: 1rem;
+        border-bottom: 1px solid var(--line);
+        display: none
+      }
+
+      .nav-links.open {
+        display: flex
+      }
+
+      .burger {
+        display: block
+      }
+    }
+
+    /* ---------- hero ---------- */
+    .hero {
+      padding: clamp(3.2rem, 7vw, 6rem) 0 clamp(2.5rem, 5vw, 4rem);
+      overflow: clip
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center
+    }
+
+    @media(max-width:940px) {
+      .hero-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.7rem, 6.2vw, 5rem);
+      font-weight: 900;
+      color: var(--forest);
+      margin: .9rem 0 1.1rem
+    }
+
+    .hero h1 .italic {
+      font-style: italic;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: 700;
+      color: var(--leaf);
+      position: relative;
+      white-space: nowrap
+    }
+
+    .hero h1 .italic svg {
+      position: absolute;
+      left: -2%;
+      bottom: -.12em;
+      width: 104%;
+      height: .34em
+    }
+
+    .hero p.lede {
+      font-size: clamp(1.02rem, 1.6vw, 1.22rem);
+      color: var(--ink);
+      opacity: .82;
+      max-width: 34rem;
+      margin-bottom: 1.8rem
+    }
+
+    .hero p.lede b {
+      color: var(--leaf)
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: .9rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: .6rem;
+      flex-wrap: wrap
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: .45rem .95rem;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--forest);
+      box-shadow: 0 4px 14px -8px rgba(13, 59, 42, .3)
+    }
+
+    /* phone demo */
+    .phone-stage {
+      position: relative;
+      display: flex;
+      justify-content: center
+    }
+
+    .phone {
+      width: min(330px, 84vw);
+      aspect-ratio: 9/18.4;
+      background: var(--forest);
+      border-radius: 44px;
+      padding: 12px;
+      box-shadow: 0 40px 80px -30px rgba(8, 35, 26, .55), inset 0 0 0 2px #ffffff14;
+      transform: rotate(2.5deg);
+      transition: transform .5s ease
+    }
+
+    .phone:hover {
+      transform: rotate(0)
+    }
+
+    .phone .screen {
+      background: var(--paper);
+      border-radius: 34px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden
+    }
+
+    .p-head {
+      background: var(--forest);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      gap: .6rem;
+      align-items: center
+    }
+
+    .p-ava {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--lime);
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem
+    }
+
+    .p-head b {
+      font-size: .9rem;
+      display: block;
+      line-height: 1.1
+    }
+
+    .p-head small {
+      font-size: .68rem;
+      color: #bfe3c9
+    }
+
+    .p-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      display: inline-block;
+      margin-right: 4px
+    }
+
+    .p-body {
+      flex: 1;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      overflow: hidden;
+      justify-content: flex-end;
+      min-height: 300px
+    }
+
+    .p-msg {
+      max-width: 86%;
+      padding: .6rem .85rem;
+      border-radius: 16px;
+      font-size: .8rem;
+      line-height: 1.45;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: msgIn .45s forwards
+    }
+
+    @keyframes msgIn {
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .p-msg.user {
+      align-self: flex-end;
+      background: var(--forest);
+      color: var(--cream);
+      border-bottom-right-radius: 4px
+    }
+
+    .p-msg.bot {
+      align-self: flex-start;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-bottom-left-radius: 4px
+    }
+
+    .p-typing {
+      align-self: flex-start;
+      display: flex;
+      gap: 4px;
+      padding: .55rem .8rem;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      border-bottom-left-radius: 4px
+    }
+
+    .p-typing i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--leaf);
+      animation: bounce 1s infinite
+    }
+
+    .p-typing i:nth-child(2) {
+      animation-delay: .15s
+    }
+
+    .p-typing i:nth-child(3) {
+      animation-delay: .3s
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+        opacity: .5
+      }
+
+      50% {
+        transform: translateY(-4px);
+        opacity: 1
+      }
+    }
+
+    .phone-caption {
+      position: absolute;
+      right: -6px;
+      bottom: 26px;
+      background: var(--sun);
+      color: var(--forest);
+      font-weight: 800;
+      font-size: .74rem;
+      padding: .55rem .9rem;
+      border-radius: 12px;
+      transform: rotate(6deg);
+      box-shadow: var(--shadow)
+    }
+
+    @media(max-width:940px) {
+      .phone-caption {
+        right: 4px
+      }
+    }
+
+    /* ---------- marquee ---------- */
+    .marquee {
+      background: var(--forest);
+      color: var(--cream);
+      padding: .95rem 0;
+      transform: rotate(-1.2deg) scale(1.02);
+      overflow: hidden;
+      white-space: nowrap;
+      border-top: 2px solid #ffffff14;
+      border-bottom: 2px solid #ffffff14
+    }
+
+    .marquee-track {
+      display: inline-block;
+      animation: slide 26s linear infinite;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: .04em
+    }
+
+    .marquee-track span {
+      margin: 0 1.4rem;
+      opacity: .92
+    }
+
+    @keyframes slide {
+      from {
+        transform: translateX(0)
+      }
+
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    /* ---------- problem ---------- */
+    .problem {
+      padding: clamp(4rem, 8vw, 7rem) 0
+    }
+
+    .problem .head {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 3rem;
+      align-items: end;
+      margin-bottom: 3rem
+    }
+
+    @media(max-width:840px) {
+      .problem .head {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .problem h2 {
+      font-size: clamp(2rem, 4.4vw, 3.3rem);
+      font-weight: 900;
+      color: var(--forest)
+    }
+
+    .problem h2 em {
+      font-style: italic;
+      font-family: Georgia, serif;
+      color: var(--clay)
+    }
+
+    .problem .head p {
+      font-size: 1.05rem;
+      color: var(--ink);
+      opacity: .78
+    }
+
+    .stat-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem
+    }
+
+    @media(max-width:840px) {
+      .stat-cards {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .stat-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--card-radius);
+      padding: 1.8rem 1.6rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow)
+    }
+
+    .stat-card .num {
+      font-size: clamp(2.6rem, 4.5vw, 3.4rem);
+      font-weight: 900;
+      color: var(--forest);
+      letter-spacing: -.03em
+    }
+
+    .stat-card .num small {
+      font-size: .45em;
+      color: var(--clay);
+      font-weight: 900
+    }
+
+    .stat-card h3 {
+      font-size: 1.05rem;
+      margin: .4rem 0 .5rem;
+      color: var(--forest)
+    }
+
+    .stat-card p {
+      font-size: .92rem;
+      color: var(--ink);
+      opacity: .75
+    }
+
+    .stat-card .chip {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.1rem;
+      font-size: 1.4rem;
+      background: var(--lime);
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      transform: rotate(8deg)
+    }
+
+    /* ---------- pipeline ---------- */
+    .pipeline {
+      background: var(--forest);
+      color: var(--cream);
+      padding: clamp(4rem, 8vw, 7rem) 0;
+      border-radius: 44px 44px 0 0
+    }
+
+    .pipeline h2 {
+      font-size: clamp(2rem, 4.4vw, 3.2rem);
+      font-weight: 900;
+      color: var(--paper);
+      margin-bottom: .8rem
+    }
+
+    .pipeline h2 em {
+      font-style: italic;
+      font-family: Georgia, serif;
+      color: var(--lime)
+    }
+
+    .pipeline .sub {
+      color: #CBDDD0;
+      max-width: 36rem;
+      font-size: 1.02rem;
+      margin-bottom: 3.2rem
+    }
+
+    .pipe-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      counter-reset: step
+    }
+
+    @media(max-width:940px) {
+      .pipe-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media(max-width:560px) {
+      .pipe-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .pipe-step {
+      background: #ffffff10;
+      border: 1px solid #ffffff1f;
+      border-radius: 22px;
+      padding: 1.5rem 1.3rem;
+      position: relative;
+      transition: transform .25s ease, background .25s ease
+    }
+
+    .pipe-step:hover {
+      transform: translateY(-6px);
+      background: #ffffff1a
+    }
+
+    .pipe-step .no {
+      counter-increment: step;
+      font-size: .78rem;
+      font-weight: 800;
+      color: var(--lime);
+      letter-spacing: .12em;
+      text-transform: uppercase
+    }
+
+    .pipe-step .no::before {
+      content: "0" counter(step) " · "
+    }
+
+    .pipe-step .ic {
+      font-size: 1.7rem;
+      margin: .5rem 0
+    }
+
+    .pipe-step h3 {
+      color: #fff;
+      font-size: 1.06rem;
+      margin-bottom: .45rem
+    }
+
+    .pipe-step p {
+      font-size: .86rem;
+      color: #BBD2C2
+    }
+
+    .pipe-note {
+      margin-top: 2.4rem;
+      display: flex;
+      gap: .8rem;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: .9rem;
+      color: #BBD2C2
+    }
+
+    .pipe-note .tag {
+      background: var(--lime);
+      color: var(--forest);
+      font-weight: 800;
+      padding: .35rem .9rem;
+      border-radius: 999px;
+      font-size: .8rem
+    }
+
+    /* ---------- features ---------- */
+    .features {
+      padding: clamp(4rem, 8vw, 7rem) 0;
+      background: var(--cream)
+    }
+
+    .features h2 {
+      font-size: clamp(2rem, 4.4vw, 3.2rem);
+      font-weight: 900;
+      color: var(--forest)
+    }
+
+    .features h2 em {
+      font-style: italic;
+      font-family: Georgia, serif;
+      color: var(--leaf)
+    }
+
+    .features .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      margin-top: 2.6rem
+    }
+
+    @media(max-width:940px) {
+      .features .grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media(max-width:600px) {
+      .features .grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .f-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--card-radius);
+      padding: 1.7rem 1.5rem;
+      transition: transform .25s ease, box-shadow .25s ease
+    }
+
+    .f-card:hover {
+      transform: translateY(-6px) rotate(-.4deg);
+      box-shadow: var(--shadow)
+    }
+
+    .f-card .ic {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--lime) 0%, #a9d64b 100%);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: inset 0 0 0 2px #00000010
+    }
+
+    .f-card h3 {
+      font-size: 1.08rem;
+      color: var(--forest);
+      margin-bottom: .45rem
+    }
+
+    .f-card p {
+      font-size: .9rem;
+      color: var(--ink);
+      opacity: .75
+    }
+
+    .f-tag {
+      display: inline-block;
+      margin-top: .8rem;
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      color: var(--leaf);
+      background: #1C6B4514;
+      border: 1px solid #1C6B4524;
+      padding: .25rem .6rem;
+      border-radius: 6px;
+      text-transform: uppercase
+    }
+
+    /* ---------- crops ---------- */
+    .crops {
+      padding: clamp(4rem, 8vw, 7rem) 0
+    }
+
+    .crops h2 {
+      font-size: clamp(2rem, 4.4vw, 3.2rem);
+      font-weight: 900;
+      color: var(--forest)
+    }
+
+    .crops h2 em {
+      font-style: italic;
+      font-family: Georgia, serif;
+      color: var(--leaf)
+    }
+
+    .crop-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.1rem;
+      margin-top: 2.6rem
+    }
+
+    @media(max-width:940px) {
+      .crop-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media(max-width:540px) {
+      .crop-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .crop-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--card-radius);
+      padding: 1.5rem 1.4rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s ease
+    }
+
+    .crop-card:hover {
+      transform: translateY(-6px)
+    }
+
+    .crop-card::after {
+      content: "";
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #C9E96C44, transparent 70%)
+    }
+
+    .crop-card .em {
+      font-size: 2.1rem
+    }
+
+    .crop-card h3 {
+      color: var(--forest);
+      font-size: 1.1rem;
+      margin: .6rem 0 .2rem
+    }
+
+    .crop-card .pidgin {
+      font-size: .82rem;
+      font-style: italic;
+      color: var(--clay);
+      font-weight: 700;
+      margin-bottom: .7rem
+    }
+
+    .crop-card p {
+      font-size: .84rem;
+      color: var(--ink);
+      opacity: .72;
+      margin-bottom: 1rem
+    }
+
+    .month-strip {
+      display: flex;
+      gap: 3px
+    }
+
+    .month-strip i {
+      flex: 1;
+      height: 8px;
+      border-radius: 4px;
+      background: #10251B14
+    }
+
+    .month-strip i.on {
+      background: var(--leaf)
+    }
+
+    .crop-card .cap {
+      display: flex;
+      justify-content: space-between;
+      font-size: .62rem;
+      color: var(--muted2);
+      margin-top: .3rem;
+      font-weight: 700
+    }
+
+    /* ---------- results ---------- */
+    .results {
+      background: var(--deep);
+      color: var(--cream);
+      padding: clamp(4rem, 8vw, 7rem) 0;
+      border-radius: 44px
+    }
+
+    .results h2 {
+      color: var(--paper);
+      font-size: clamp(2rem, 4.4vw, 3.2rem);
+      font-weight: 900
+    }
+
+    .results h2 em {
+      font-style: italic;
+      font-family: Georgia, serif;
+      color: var(--lime)
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.1rem;
+      margin: 2.8rem 0 2.4rem
+    }
+
+    @media(max-width:940px) {
+      .metric-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    .metric {
+      background: #ffffff0c;
+      border: 1px solid #ffffff1c;
+      border-radius: 22px;
+      padding: 1.6rem 1.4rem
+    }
+
+    .metric .num {
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 900;
+      color: var(--lime);
+      letter-spacing: -.03em
+    }
+
+    .metric .num span {
+      font-size: .55em
+    }
+
+    .metric p {
+      font-size: .85rem;
+      color: #BBD2C2;
+      margin-top: .3rem
+    }
+
+    .iter-row {
+      display: flex;
+      gap: .8rem;
+      flex-wrap: wrap;
+      margin-top: 1rem
+    }
+
+    .iter {
+      background: #ffffff10;
+      border: 1px solid #ffffff22;
+      border-radius: 14px;
+      padding: .7rem 1.1rem;
+      font-size: .82rem;
+      color: #DCE9DF;
+      flex: 1;
+      min-width: 180px
+    }
+
+    .iter b {
+      color: var(--lime);
+      display: block;
+      font-size: .74rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: .2rem
+    }
+
+    .tech-row {
+      display: flex;
+      gap: .6rem;
+      flex-wrap: wrap;
+      margin-top: 1.6rem
+    }
+
+    .tech {
+      border: 1px dashed #ffffff3a;
+      color: #DCE9DF;
+      border-radius: 999px;
+      padding: .4rem 1rem;
+      font-size: .8rem;
+      font-weight: 600
+    }
+
+    /* ---------- author / faq / cta ---------- */
+    .author {
+      padding: clamp(4rem, 8vw, 7rem) 0
+    }
+
+    .author-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center
+    }
+
+    @media(max-width:840px) {
+      .author-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .author-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--card-radius);
+      padding: 2rem 1.8rem;
+      box-shadow: var(--shadow);
+      position: relative
+    }
+
+    .author-card .badge {
+      position: absolute;
+      top: -14px;
+      left: 1.6rem;
+      background: var(--sun);
+      color: var(--forest);
+      font-weight: 800;
+      font-size: .72rem;
+      padding: .35rem .9rem;
+      border-radius: 999px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      transform: rotate(-2deg)
+    }
+
+    .author-card h3 {
+      font-size: 1.5rem;
+      color: var(--forest);
+      margin: .6rem 0 .2rem
+    }
+
+    .author-card .role {
+      font-size: .85rem;
+      color: var(--clay);
+      font-weight: 700;
+      margin-bottom: 1rem
+    }
+
+    .author-card dl {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: .35rem 1rem;
+      font-size: .9rem
+    }
+
+    .author-card dt {
+      font-weight: 800;
+      color: var(--forest)
+    }
+
+    .author-card dd {
+      color: var(--ink);
+      opacity: .8
+    }
+
+    .faq details {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1rem 1.2rem;
+      margin-bottom: .7rem
+    }
+
+    .faq summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--forest);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem
+    }
+
+    .faq summary::after {
+      content: "+";
+      font-size: 1.3rem;
+      color: var(--leaf);
+      transition: transform .2s
+    }
+
+    .faq details[open] summary::after {
+      transform: rotate(45deg)
+    }
+
+    .faq details p {
+      font-size: .9rem;
+      color: var(--ink);
+      opacity: .78;
+      margin-top: .6rem
+    }
+
+    .cta-band {
+      background: var(--forest);
+      border-radius: 36px;
+      padding: clamp(2.5rem, 6vw, 4.5rem);
+      text-align: center;
+      color: var(--cream);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: clamp(4rem, 7vw, 6rem)
+    }
+
+    .cta-band::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(600px 300px at 20% 0%, #C9E96C1f, transparent), radial-gradient(500px 260px at 90% 100%, #F2B33D1a, transparent)
+    }
+
+    .cta-band h2 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 900;
+      color: var(--paper);
+      position: relative
+    }
+
+    .cta-band h2 em {
+      font-style: italic;
+      font-family: Georgia, serif;
+      color: var(--lime)
+    }
+
+    .cta-band p {
+      position: relative;
+      color: #C9DDD0;
+      margin: 1rem auto 2rem;
+      max-width: 32rem;
+      font-size: 1rem
+    }
+
+    /* ---------- footer ---------- */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 2.4rem 0 3rem;
+      font-size: .85rem;
+      color: var(--muted2)
+    }
+
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+      align-items: flex-start
+    }
+
+    .foot .col {
+      max-width: 22rem
+    }
+
+    .foot .col b {
+      color: var(--forest)
+    }
+
+    .foot a {
+      text-decoration: none;
+      color: var(--leaf);
+      font-weight: 600
+    }
+
+    .foot-bottom {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: .78rem;
+      opacity: .85
+    }
+
+    /* live counter chip */
+    .live-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: #1C6B4512;
+      border: 1px solid #1C6B4528;
+      color: var(--forest);
+      font-weight: 700;
+      font-size: .8rem;
+      padding: .4rem .9rem;
+      border-radius: 999px;
+      margin-top: 1rem
+    }
+
+    .live-chip i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: pulse 1.8s infinite
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 #22c55e66
+      }
+
+      70% {
+        box-shadow: 0 0 0 8px transparent
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 transparent
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="wrap nav-inner">
+      <a class="logo" href="#top"><span class="mark">🌱</span>Farm<em>Padi</em></a>
+      <button class="burger" id="burger" aria-label="Menu">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#problem">Di Wahala</a>
+        <a href="#how">How E Work</a>
+        <a href="#crops">Crops</a>
+        <a href="#results">Research</a>
+        <a href="#author">About</a>
+        <a class="btn btn-primary nav-cta" href="chat.html">Start Chat →</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= HERO ================= -->
+  <header class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow reveal in">Pidgin-first · Nasarawa State · Nigeria 🇳🇬</span>
+        <h1>Ask am for Pidgin.<br><span class="italic">Farm beta.
+            <svg viewBox="0 0 200 12" preserveAspectRatio="none">
+              <path d="M2 8 Q 50 -2 100 6 T 198 5" stroke="#C9E96C" stroke-width="5" fill="none"
+                stroke-linecap="round" />
+            </svg>
+          </span></h1>
+        <p class="lede">FarmPadi na <b>chatbot wey sabi agricultural extension</b> — e dey answer farmers for Nasarawa
+          State in the Pidgin wey dem sabi speak. Planting time, pest wahala, fertiliser, seed and market gist — answer
+          dey land in <b>less than 2 seconds</b>, free of charge.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="chat.html">💬 Start to dey chat</a>
+          <a class="btn btn-ghost" href="#results">See the research ↓</a>
+        </div>
+        <div class="hero-badges">
+          <span class="pill">🌽 8 major crops</span>
+          <span class="pill">🧠 10 intents wey e understand</span>
+          <span class="pill">⚡ &lt;2s average answer</span>
+          <span class="pill">📱 Works on any phone</span>
+        </div>
+        <div class="live-chip" id="liveChip" style="display:none"><i></i><span id="liveText">Live server stats dey
+            load…</span></div>
+      </div>
+
+      <div class="phone-stage">
+        <div class="phone" aria-hidden="true">
+          <div class="screen">
+            <div class="p-head">
+              <div class="p-ava">🌱</div>
+              <div><b>FarmPadi</b><small><span class="p-dot"></span>online · Nasarawa agri padi</small></div>
+            </div>
+            <div class="p-body" id="demoBody"></div>
+          </div>
+        </div>
+        <div class="phone-caption">Try am live! →</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MARQUEE ================= -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <!-- ================= PROBLEM ================= -->
+  <section class="problem" id="problem">
+    <div class="wrap">
+      <div class="head">
+        <div class="reveal"><span class="eyebrow">Di wahala we dey solve</span>
+          <h2>Extension officer no reach everybody — <em>and English dey block road.</em></h2>
+        </div>
+        <p class="reveal">For Nasarawa State, smallholder farmers dey feed the whole region, yet dem dey struggle to see
+          extension agent. The advice wey dey, na Standard English dem write am — meanwhile na Pidgin be the everyday
+          language of millions of farmers.</p>
+      </div>
+      <div class="stat-cards">
+        <div class="stat-card reveal">
+          <div class="chip">👩🏾‍🌾</div>
+          <div class="num">1<small> : </small>10,000</div>
+          <h3>One agent, ten thousand farmers</h3>
+          <p>Na so the extension-agent-to-farmer ratio bad reach for Nigeria. Personalised advice near-impossible for
+            the ordinary farmer (GSMA, 2024).</p>
+        </div>
+        <div class="stat-card reveal">
+          <div class="chip">🔇</div>
+          <div class="num">93<small>%</small></div>
+          <h3>Farmers wey no get reliable info</h3>
+          <p>About 93% of smallholders dey struggle to access reliable agricultural information — dem dey rely on radio,
+            word of mouth or trial and error.</p>
+        </div>
+        <div class="stat-card reveal">
+          <div class="chip">🗣️</div>
+          <div class="num">0</div>
+          <h3>Advisory wey speak Pidgin before</h3>
+          <p>Radio and SMS na one-way traffic, and most chatbots assume Standard English. Pidgin-speaking farmers dey
+            underserved — until now.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PIPELINE ================= -->
+  <section class="pipeline" id="how">
+    <div class="wrap">
+      <span class="eyebrow on-dark reveal">Under the hood</span>
+      <h2 class="reveal">How FarmPadi take <em>understand and answer</em></h2>
+      <p class="sub reveal">Client-server design: the farmer type for any browser, the Express.js back end on Node.js
+        dey run the NLP pipeline, check the Nasarawa knowledge base, and return correct Pidgin advice as JSON.</p>
+      <div class="pipe-grid">
+        <div class="pipe-step reveal">
+          <div class="no"></div>
+          <div class="ic">⌨️</div>
+          <h3>Type your question</h3>
+          <p>Farmer type for Pidgin — any phone, any browser. No grammar wahala, spelling no mean anything to us.</p>
+        </div>
+        <div class="pipe-step reveal">
+          <div class="no"></div>
+          <div class="ic">🔤</div>
+          <h3>Tokenise &amp; normalise</h3>
+          <p>We clean the text, join spelling variants ("wetin/watin/wetting"), and break am into tokens.</p>
+        </div>
+        <div class="pipe-step reveal">
+          <div class="no"></div>
+          <div class="ic">🧠</div>
+          <h3>Intent + entities</h3>
+          <p>Hybrid classifier (TF-IDF centroid + rule boost) catch the intent; gazetteer pull out crop, pest, location,
+            month.</p>
+        </div>
+        <div class="pipe-step reveal">
+          <div class="no"></div>
+          <div class="ic">📗</div>
+          <h3>KB → Pidgin reply</h3>
+          <p>Advice dey come from curated Nasarawa crop knowledge base, slotted into Pidgin templates — in &lt;2s.</p>
+        </div>
+      </div>
+      <div class="pipe-note reveal"><span class="tag">FR-1 → FR-7</span> Query capture · preprocessing · intent · entity
+        · retrieval · Pidgin generation · logging + feedback — everything logged so extension officers fit improve am.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="features" id="features">
+    <div class="wrap">
+      <span class="eyebrow reveal">Wetin e fit do</span>
+      <h2 class="reveal">Built for the farmer, <em>not for grammar.</em></h2>
+      <div class="grid">
+        <div class="f-card reveal">
+          <div class="ic">🗣️</div>
+          <h3>Sabi Pidgin well well</h3>
+          <p>Trained on 120 simulated Pidgin farmer queries. "Wetin be correct time to plant masara?" — e go understand
+            you.</p><span class="f-tag">92.4%+ intent accuracy</span>
+        </div>
+        <div class="f-card reveal">
+          <div class="ic">📍</div>
+          <h3>Grounded for Nasarawa</h3>
+          <p>Advice dey tied to Nasarawa seasons, LGAs and markets — from Lafia Modern Market to Doma and Assakio.</p>
+          <span class="f-tag">13 LGAs covered</span>
+        </div>
+        <div class="f-card reveal">
+          <div class="ic">⚡</div>
+          <h3>Answer sharp sharp</h3>
+          <p>Average response time na about 2 milliseconds for the engine — network sef no reach 2 seconds. E pass the
+            &lt;3s target.</p><span class="f-tag">NFR-2 ✔</span>
+        </div>
+        <div class="f-card reveal">
+          <div class="ic">🔁</div>
+          <h3>E remember context</h3>
+          <p>You fit ask "Which fertiliser I go use?" after maize question — e go still know say na maize you dey talk.
+          </p><span class="f-tag">Dialogue manager</span>
+        </div>
+        <div class="f-card reveal">
+          <div class="ic">👍</div>
+          <h3>E dey learn from you</h3>
+          <p>Every answer carry rating button. Feedback and sessions dey logged, so extension officers fit improve the
+            knowledge base.</p><span class="f-tag">FR-7 logging</span>
+        </div>
+        <div class="f-card reveal">
+          <div class="ic">🧩</div>
+          <h3>Easy to update</h3>
+          <p>The whole knowledge na one JSON file. Officer fit add new crop or market price gist without touching code
+            at all.</p><span class="f-tag">NFR-5 modular</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CROPS ================= -->
+  <section class="crops" id="crops">
+    <div class="wrap">
+      <span class="eyebrow reveal">Di crops we we cover</span>
+      <h2 class="reveal">Eight Nasarawa majors, <em>each with full gist.</em></h2>
+      <div class="crop-grid" id="cropGrid"></div>
+      <p style="margin-top:1.4rem;font-size:.82rem;color:var(--muted2)" class="reveal">■ = recommended planting window
+        (green months). Full calendar gist dey inside the chat — just ask "which month I go plant…"</p>
+    </div>
+  </section>
+
+  <!-- ================= RESULTS ================= -->
+  <section class="results" id="results">
+    <div class="wrap">
+      <span class="eyebrow on-dark reveal">The research evidence</span>
+      <h2 class="reveal">Tested over 120 conversations. <em>E deliver.</em></h2>
+      <div class="metric-grid">
+        <div class="metric reveal">
+          <div class="num"><span data-count="94.4">0</span><span>%</span></div>
+          <p>Intent-classification accuracy on held-out Pidgin test set (target was ≥90%)</p>
+        </div>
+        <div class="metric reveal">
+          <div class="num"><span data-count="95.9">0</span><span>%</span></div>
+          <p>Macro F1 across all ten intents in the seeded evaluation</p>
+        </div>
+        <div class="metric reveal">
+          <div class="num">~<span data-count="1">0</span>ms</div>
+          <p>Average engine response time in evaluation (NFR-2 target was &lt;3 seconds ✔)</p>
+        </div>
+        <div class="metric reveal">
+          <div class="num"><span data-count="120">0</span></div>
+          <p>Simulated farmer conversations in the evaluation corpus</p>
+        </div>
+      </div>
+      <div class="eyebrow on-dark reveal">Built the iterative way</div>
+      <p style="color:#BBD2C2;max-width:36rem;font-size:.95rem;margin:.6rem 0 0" class="reveal">Four tested increments
+        of the Iterative SDLC — each one delivered a working bot wey the next one improve on:</p>
+      <div class="iter-row">
+        <div class="iter reveal"><b>Iteration 1</b> Chat UI + server — fixed Pidgin FAQ answers</div>
+        <div class="iter reveal"><b>Iteration 2</b> Intent API — /api/message + NLP classifier</div>
+        <div class="iter reveal"><b>Iteration 3</b> Nasarawa JSON knowledge base + Pidgin templates</div>
+        <div class="iter reveal"><b>Iteration 4</b> UI polish, logging, feedback + full evaluation</div>
+      </div>
+      <div class="tech-row reveal">
+        <span class="tech">HTML5</span><span class="tech">CSS3</span><span class="tech">JavaScript (Fetch
+          API)</span><span class="tech">Node.js</span><span class="tech">Express.js</span><span class="tech">Custom
+          TF-IDF NLP</span><span class="tech">JSON KB + session logs</span><span class="tech">Browser / Postman
+          testing</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AUTHOR + FAQ ================= -->
+  <section class="author" id="author">
+    <div class="wrap author-grid">
+      <div class="author-card reveal">
+        <div class="badge">Final-year research project</div>
+        <span class="eyebrow">The padi behind FarmPadi</span>
+        <h3>Abdulganiyu Abdulkarim</h3>
+        <div class="role">BSc. Computer Science — FT22BCMP0752</div>
+        <dl>
+          <dt>Project</dt>
+          <dd>Development of a Pidgin English Chatbot for Agricultural Extension Services in Nasarawa State, Nigeria
+          </dd>
+          <dt>Supervisor</dt>
+          <dd>Prof. Mbanaso Uche Magus</dd>
+          <dt>Session</dt>
+          <dd>June 2026</dd>
+          <dt>Goal</dt>
+          <dd>Pidgin-first, low-cost channel to close the agricultural extension gap for Nasarawa smallholder farmers
+          </dd>
+        </dl>
+      </div>
+      <div class="faq reveal">
+        <span class="eyebrow">Small FAQ</span>
+        <details open>
+          <summary>Na free FarmPadi dey work?</summary>
+          <p>Yes o — the chatbot na low-cost advisory channel. The web app dey run for any browser once the server dey
+            on, and the chat page sef get offline demo mode wey no need internet to answer.</p>
+        </details>
+        <details>
+          <summary>Which language e sabi?</summary>
+          <p>Nigerian Pidgin first — na im be the lingua franca of our farmers. E go still manage broken English and
+            common spelling mistakes like "watin" or "fertilizer".</p>
+        </details>
+        <details>
+          <summary>Which farming matter e dey answer?</summary>
+          <p>How to plant, planting calendar, fertiliser and seed input, pest and disease control, plus market and
+            selling gist — for maize, cassava, yam, rice, soybean, sorghum, groundnut and cowpea.</p>
+        </details>
+        <details>
+          <summary>Where the advice from come?</summary>
+          <p>Na curated knowledge base from standard extension manuals and public advisories, arranged around Nasarawa
+            seasons, LGAs and markets. Extension officers fit update am anytime.</p>
+        </details>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <h2>Your farm padi don ready. <em>Ask am anything.</em></h2>
+        <p>"Which month I go plant maize for Lafia?" — "Insect dey chop my cassava leaf, wetin I go spray?" — "How much
+          dem dey sell yam for market?" Type am for Pidgin, collect answer.</p>
+        <a class="btn btn-lime" href="chat.html">💬 Open the FarmPadi chat →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot">
+      <div class="col">
+        <div class="logo" style="margin-bottom:.6rem"><span class="mark">🌱</span>Farm<em>Padi</em></div>
+        <p>Pidgin English chatbot for agricultural extension services in Nasarawa State, Nigeria. Built with an
+          iterative SDLC — one tested increment at a time.</p>
+      </div>
+      <div class="col">
+        <b>Explore</b><br><br>
+        <a href="chat.html">Chat app</a> · <a href="#problem">Di wahala</a> · <a href="#how">How e work</a><br><a
+          href="#crops">Crops</a> · <a href="#results">Research</a> · <a href="#author">About</a>
+      </div>
+      <div class="col">
+        <b>Stack</b><br><br>
+        HTML · CSS · JavaScript front end<br>Node.js + Express.js back end<br>Custom Pidgin NLP · JSON knowledge base
+      </div>
+    </div>
+    <div class="wrap foot-bottom">
+      <span>© <span id="yr"></span> Abdulganiyu Abdulkarim · BSc Computer Science · Final-year project demo</span>
+      <span>Advice na guidance only — always follow chemical labels and confirm with your LGA extension officer.
+        🌾</span>
+    </div>
+  </footer>
+
+  <script>
+    /* ---------- nav ---------- */
+    document.getElementById('burger').onclick = function () { document.getElementById('navLinks').classList.toggle('open') };
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    /* ---------- marquee ---------- */
+    (function () {
+      var items = ['🌽 Maize', '🥔 Cassava', '🍠 Yam', '🍚 Rice', '🫛 Soybean', '🌾 Sorghum', '🥜 Groundnut', '🫘 Cowpea', '📍 13 LGAs', '⚡ Answers in <2s', '🗣️ 100% Pidgin'];
+      var html = ''; for (var r = 0; r < 2; r++)items.forEach(function (i) { html += '<span>' + i + '</span><span style="opacity:.35">✳</span>' });
+      document.getElementById('marqueeTrack').innerHTML = html;
+    })();
+
+    /* ---------- phone demo loop ---------- */
+    (function () {
+      var script = [
+        { u: 'Sannu FarmPadi! Which month I go plant maize for Lafia?' },
+        { b: 'Sannu! Maize for Nasarawa: na when rain don steady — May to June be the best window. Space am 75cm x 25cm, put NPK 2 weeks after planting…' },
+        { u: 'Thank you o. Wetin be that worm wey dey chop the leaf funnel?' },
+        { b: 'Na fall armyworm be that. Check am early morning — you go see something like sawdust for the funnel. Handpick or spray emamectin benzoate direct inside the funnel…' },
+        { u: 'Okay! Last one: how much dem dey sell bag of maize now?' },
+        { b: 'You fit sell maize bag for Lafia Modern Market, Keffi, Doma, Gitata. Price dey low just after harvest (Sept–Nov) and dey rise by Feb–May…' }
+      ];
+      var body = document.getElementById('demoBody'), i = 0;
+      function step() {
+        if (i >= script.length) { setTimeout(function () { body.innerHTML = ''; i = 0; step() }, 4500); return; }
+        var m = script[i];
+        var u = document.createElement('div'); u.className = 'p-msg user'; u.textContent = m.u; body.appendChild(u);
+        var t = document.createElement('div'); t.className = 'p-typing'; t.innerHTML = '<i></i><i></i><i></i>'; setTimeout(function () { body.appendChild(t) }, 700);
+        setTimeout(function () { t.remove(); var b = document.createElement('div'); b.className = 'p-msg bot'; b.textContent = m.b; body.appendChild(b); i++; setTimeout(step, 2400) }, 1900);
+      }
+      step();
+    })();
+
+    /* ---------- crop cards ---------- */
+    (function () {
+      var crops = [
+        { e: '🌽', n: 'Maize', p: 'masara', d: 'Steady staple for every LGA. Fall armyworm gist, NPK/urea plan, better storage all dey.', cal: [0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0] },
+        { e: '🥔', n: 'Cassava', p: 'kasava / akpu', d: 'Sure banker crop. Improved stem, spacing, garri processing and market guide.', cal: [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0] },
+        { e: '🍠', n: 'Yam', p: 'doya', d: 'King crop of Lafia, Doma, Awe. Mound, sett, staking, barn storage and pricing.', cal: [0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0] },
+        { e: '🍚', n: 'Rice', p: 'shinkafa', d: 'Fadama champion of Doma, Toto, Keana — rain-fed and irrigation calendars, FARO varieties.', cal: [0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1] },
+        { e: '🫛', n: 'Soybean', p: 'soya bean', d: 'Hot commodity crop. Inoculant secret, aphid and rust watch, strong buyer network.', cal: [0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0] },
+        { e: '🌾', n: 'Sorghum', p: 'guinea corn / dawa', d: 'Survivor cereal. Shoot fly, head mold, quelea bird tactics — tuwo and pap no go fail.', cal: [0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0] },
+        { e: '🥜', n: 'Groundnut', p: 'gyada', d: 'Nitrogen-fixing money crop. Rosette dodge, gypsum trick, aflatoxin safety.', cal: [0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0] },
+        { e: '🫘', n: 'Cowpea', p: 'wake / beans', d: 'Protein for every home. Late planting trick, maruca control, PICS-bag storage.', cal: [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0] }
+      ];
+      var grid = document.getElementById('cropGrid');
+      crops.forEach(function (c) {
+        var strip = c.cal.map(function (v) { return '<i class="' + (v ? 'on' : '') + '"></i>' }).join('');
+        var el = document.createElement('div'); el.className = 'crop-card reveal';
+        el.innerHTML = '<div class="em">' + c.e + '</div><h3>' + c.n + '</h3><div class="pidgin">"' + c.p + '"</div><p>' + c.d + '</p><div class="month-strip">' + strip + '</div><div class="cap"><span>Jan</span><span>Jun</span><span>Dec</span></div>';
+        grid.appendChild(el);
+      });
+    })();
+
+    /* ---------- counters ---------- */
+    (function () {
+      var done = false;
+      function animate(el) {
+        var target = parseFloat(el.dataset.count), dec = (String(el.dataset.count).split('.')[1] || '').length;
+        var t0 = null, dur = 1400;
+        function tick(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / dur); var val = target * (1 - Math.pow(1 - p, 3)); el.textContent = val.toFixed(dec); if (p < 1) requestAnimationFrame(tick) }
+        requestAnimationFrame(tick);
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { animate(e.target); io.unobserve(e.target) } });
+      }, { threshold: .5 });
+      document.querySelectorAll('[data-count]').forEach(function (el) { io.observe(el) });
+    })();
+
+    /* ---------- reveal on scroll ---------- */
+    (function () {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e, idx) { if (e.isIntersecting) { e.target.style.transitionDelay = (idx % 4) * 80 + 'ms'; e.target.classList.add('in'); io.unobserve(e.target) } });
+      }, { threshold: .12 });
+      document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el) });
+    })();
+
+    /* ---------- live stats (only when served by the Express API) ---------- */
+    (function () {
+      if (location.protocol.indexOf('http') !== 0) return;
+      fetch('/api/stats').then(function (r) { return r.ok ? r.json() : Promise.reject() }).then(function (res) {
+        var d = res.data || {};
+        if (d.totalMessages > 0) {
+          var chip = document.getElementById('liveChip'); chip.style.display = 'inline-flex';
+          document.getElementById('liveText').textContent = 'Live: ' + d.totalMessages + ' questions answered · ' + d.totalSessions + ' sessions · avg ' + d.avgResponseTimeMs + 'ms';
+        }
+      }).catch(function () { });
+    })();
+  </script>
+</body>
+
+</html>

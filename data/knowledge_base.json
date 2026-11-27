@@ -1,0 +1,278 @@
+{
+  "meta": {
+    "name": "FarmPadi Nasarawa Knowledge Base",
+    "version": "1.0.0",
+    "state": "Nasarawa State, Nigeria",
+    "maintainers": ["Extension Officer (NADP)", "Project Team"],
+    "note": "Curated from standard extension manuals and public advisories. Edit this file only - no code change needed (NFR-5)."
+  },
+  "general": {
+    "seasons": {
+      "rainy": "April to October",
+      "dry": "November to March",
+      "text": "For Nasarawa, rain season na April to October. The time wey rain dey steady well well na May to September. Dry season na November to March, and harmattan dey enter around December to February. If you get river or well for your side (fadama), you fit still farm vegetables and rice for dry season with irrigation."
+    },
+    "safety": "Any time you wan use chemical (herbicide, insecticide or pesticide), abeg read the label well, wear cover body - long sleeve, boot, glove and face cover. No eat or drink when you dey spray. Keep chemical far from children, animal and food. Wash your hand after you finish. If the label no clear to you, ask extension officer before you use am.",
+    "extension": "You fit also waka go the Nasarawa Agricultural Development Programme (NADP) office for your LGA headquarters. Dem get extension agents wey fit visit farm, arrange improved seed and train farmers on new method.",
+    "soil": "Nasarawa land na mostly guinea savanna soil. Before you plant, test your soil if you fit. Add compost or well-rotted manure make the soil strong. Rotate your crop every season - no plant the same crop for the same land every year, so disease and Striga no go build up.",
+    "fallbackTips": "If you no sure, start small with wetin you get, follow planting calendar, and always use clean improved seed from trusted agro-dealer."
+  },
+  "locations": [
+    "lafia", "doma", "keffi", "akwanga", "karu", "keana", "kokona",
+    "nasarawa", "nasarawa eggon", "eggon", "obi", "toto", "wamba", "awe",
+    "mararaba", "masaka", "gitata", "panda", "garaku", "assakio", "ukyaa", "agwada"
+  ],
+  "markets": [
+    "Lafia Modern Market",
+    "Doma Market",
+    "Keffi Main Market",
+    "Akwanga Market",
+    "Mararaba Orange Market (Karu)",
+    "Awe Market",
+    "Nasarawa Eggon Market",
+    "Gitata Market",
+    "Assakio Market"
+  ],
+  "crops": {
+    "maize": {
+      "id": "maize",
+      "display": "Maize",
+      "aliases": ["maize", "corn", "masara"],
+      "emoji": "🌽",
+      "summary": "Maize na one of the main crops for Nasarawa - e dey do well for almost all the LGA, from Lafia to Akwanga to Doma. If you do am well, you fit harvest 2 to 4 tonnes per hectare.",
+      "plantingTime": "The best time to plant maize for Nasarawa na when rain don steady - around May to June for early maize. You fit still plant late maize July to early August, but no pass mid-August so the grain go fit dry before rain stop.",
+      "howToPlant": [
+        "Clear your land and make ridge or flat bed - maize like well-worked soil.",
+        "Use improved seed like SAMMAZ or other drought-tolerant variety from trusted agro-dealer.",
+        "Plant 2 seeds per hole, spacing na about 75cm between rows and 25cm inside the row (one step).",
+        "Plant the seed 2 to 3cm deep, then cover am soft soft.",
+        "After 1 to 2 weeks, check everywhere - where seed no germinate, plant another one sharp sharp.",
+        "Weed your farm 2 to 3 weeks after planting, and again around 6 to 7 weeks - weed na maize number one enemy."
+      ],
+      "fertiliser": "When e reach 1 to 2 weeks after planting, put NPK 15-15-15 (about 2 to 4 bags for one hectare). Then when the maize don reach your knee (around 3 to 4 weeks), top-dress with urea (1 to 2 bags per hectare). Put the fertiliser small distance from the stem, not on top the leaf, and do am when rain don fall or expect rain.",
+      "pests": [
+        { "name": "Fall armyworm", "sign": "You go see hole for the leaf and something like sawdust (the worm poo) inside the leaf funnel. The worm dey hide inside the shoot.", "control": "Check your farm every morning, especially 2 to 4 weeks after planting. Handpick the worm early, or spray emamectin benzoate (like 5SG) direct inside the funnel. Plant early make the crop escape the worst attack." },
+        { "name": "Stem borer", "sign": "Small hole for the stem and the middle leaf go just dry die (dead heart).", "control": "Remove and burn affected plant. Spray recommended insecticide early. No leave maize residue for farm after harvest - bury or burn am." },
+        { "name": "Striga (witch weed)", "sign": "Purple flower weed near the maize and the maize go just yellow stunt even when fertiliser dey.", "control": "Plant Striga-tolerant maize variety, rotate with soybean or cowpea, and pull the Striga flower before e seed. No use same land for maize every year." }
+      ],
+      "diseases": [
+        { "name": "Maize streak", "sign": "White-yellow line line go dey run along the leaf. Na leafhopper dey carry am.", "control": "Plant early and use resistant variety like SAMMAZ. Remove plant wey don get am badly." },
+        { "name": "Leaf rust and blight", "sign": "Brown powder spot (rust) or long brown patch (blight) for leaf.", "control": "Use resistant variety, plant with correct spacing make air dey enter, and spray recommended fungicide if e too much." }
+      ],
+      "harvest": "Maize go ready around 90 to 120 days after planting. Harvest when the husk don brown and the grain hard - your nail no go fit enter am. Dry am well reach about 13 percent moisture before you bag am.",
+      "storage": "Dry the grain well well first. Bag am with PICS hermetic bag or add preservative dust like actellic before you tie the bag, so weevil no go chop am. Keep the bag for dry store wey rat no dey.",
+      "market": "You fit sell maize bag for Lafia Modern Market, Keffi, Doma, and Gitata. Feed mills and poultry people dey buy am well around Lafia and Keffi. Price dey low just after harvest (September to November) and dey rise by February to May - if you fit store am well, you go see better money.",
+      "seasonCalendar": [0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0]
+    },
+    "cassava": {
+      "id": "cassava",
+      "display": "Cassava",
+      "aliases": ["cassava", "kasava", "akpu", "garri"],
+      "emoji": "🥔",
+      "summary": "Cassava na sure banker crop for Nasarawa - e dey tolerate poor soil and e no dey fear small drought. Na from am we dey get garri, fufu and starch.",
+      "plantingTime": "Plant cassava when rain don steady - April to June na the best time for Nasarawa. You fit still plant up to August. No plant for heavy dry season unless you get how to water am.",
+      "howToPlant": [
+        "Clear and ridge your land - cassava like loose soil wey water fit pass.",
+        "Get improved stem like TME 419, TMS 30572 or UMUCASS 37 from ADP or trusted source - no use stem from sick plant.",
+        "Cut the stem 20 to 25cm long, with like 5 to 7 nodes.",
+        "Plant with spacing 1 metre by 1 metre (10,000 stand for one hectare). Push the stem inside soil slant or straight, leave small outside.",
+        "Weed 3 to 4 weeks after planting, and again around 8 to 12 weeks. After the leaf cover ground, weed no go too worry you again."
+      ],
+      "fertiliser": "Cassava dey manage poor soil but e go do better if you put NPK 15-15-15 around 4 to 6 weeks after planting (about 2 bags per hectare). Scatter am round the plant, small distance from the stem. Compost or poultry waste sef dey help soil well.",
+      "pests": [
+        { "name": "Cassava mealybug", "sign": "White cotton-like insect for the young leaf and shoot; the leaf go curl and stunt.", "control": "Use clean improved stem - na the main prevention. Dip stem for soapy water or recommended insecticide solution before planting. Encourage natural enemy by no spraying anyhow chemical." },
+        { "name": "Cassava green mite", "sign": "Small yellow dot dot for under the leaf, leaf go yellow and small; e worse for dry season.", "control": "Plant mite-tolerant variety, plant early so the crop establish before dry season, and keep the farm free of weed." },
+        { "name": "Grasshopper and cutting insect", "sign": "Dem dey chop the young leaf and stem after planting.", "control": "Farm hygiene, early planting and handpicking for small farm. Spray recommended insecticide if attack heavy." }
+      ],
+      "diseases": [
+        { "name": "Cassava mosaic disease", "sign": "Yellow and green patch on the leaf, the leaf go twist small small and the plant go stunt.", "control": "Na whitefly dey spread am. Plant resistant variety like TME 419 or UMUCASS, and always use stem from plant wey no get the sign." },
+        { "name": "Cassava bacterial blight", "sign": "Water-soaked spot for leaf, the leaf go die and gum fit dey come out from stem.", "control": "Use clean stem, remove and burn affected plant, and rotate the land with other crop." }
+      ],
+      "harvest": "Most variety go ready 9 to 12 months after planting; some take up to 15 months. The leaf go begin fall and the tuber go don fat. Harvest small small as you need am - you fit leave am for ground up to 18 to 24 months.",
+      "storage": "Cassava tuber dey spoil quick - 2 to 3 days after you uproot am, e fit begin black. Process am to garri or fufu sharp sharp, or leave the rest for ground till you ready.",
+      "market": "Garri dey sell well for Lafia Modern Market, Nasarawa Eggon, Akwanga and Mararaba. Plenty garri from Nasarawa dey even go Abuja. Yellow garri wey dem fry with correct oil dey price pass white garri. If you get processing machine near you, processing dey add better money to wetin you go sell.",
+      "seasonCalendar": [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0]
+    },
+    "yam": {
+      "id": "yam",
+      "display": "Yam",
+      "aliases": ["yam", "doya"],
+      "emoji": "🍠",
+      "summary": "Yam na king crop for Nasarawa - places like Lafia, Doma, Awe and Keana dey produce yam wey dey reach Abuja and beyond.",
+      "plantingTime": "The best time to plant yam for Nasarawa na February to April, just as rain dey start. Early planting make the yam establish well before heavy rain come.",
+      "howToPlant": [
+        "Choose land wey get deep loose soil - yam no like water-logged place.",
+        "Make ridge or mound (heap) wey tall reach like 30 to 50cm.",
+        "Use healthy yam sett of about 200 to 300 grams - you fit treat the cut side with wood ash make e no rot.",
+        "Plant with spacing 1 metre by 1 metre, bury the sett about 5cm deep.",
+        "Mulch the ridge with dry grass - e keep soil cool and hold moisture.",
+        "Stake the yam with stick when the shoot come out so the vine go climb up.",
+        "Weed 2 to 3 times before the vine cover the ground."
+      ],
+      "fertiliser": "Yam dey like manure. Add well-rotted compost or animal dung for the ridge before planting. If your soil poor, you fit add NPK around 6 to 8 weeks after planting, put am round the plant small distance from the sett.",
+      "pests": [
+        { "name": "Yam beetle", "sign": "The beetle dey bore hole enter the sett under ground, the young shoot go weak.", "control": "Treat sett with wood ash or recommended insecticide dust before planting. Early planting and mulching sef dey reduce the attack." },
+        { "name": "Termite", "sign": "Dem dey chop the sett and the vine go just dry.", "control": "No put fresh dung wey never rot for the ridge - e dey attract termite. Remove dead wood from the farm. Treat serious case with recommended termiticide." },
+        { "name": "Mealybug and scale (storage)", "sign": "White insect on tuber wey you don store.", "control": "Store only clean tuber wey no get wound, keep the barn airy, and check the tubers every month." }
+      ],
+      "diseases": [
+        { "name": "Yam mosaic virus", "sign": "Green-yellow pattern for leaf, the plant go stunt and tuber go small.", "control": "Na sett dey carry am. Plant only sett from healthy plant and use resistant variety. Remove sick plant early." },
+        { "name": "Tuber rot", "sign": "The tuber go soft and dey smell, ata ata for inside.", "control": "Avoid wound when you dey harvest, no store wet or wounded yam, and arrange the barn make air dey flow." },
+        { "name": "Leaf spot (anthracnose)", "sign": "Brown-black spot for leaf, the vine fit die back for heavy rain time.", "control": "Use resistant variety, stake the yam well make air enter, and remove badly sick vine." }
+      ],
+      "harvest": "Yam go mature around 8 to 10 months after planting (November to January for early planting). When the vine don dry yellow, e don ready. Harvest with care - wound na the beginning of rot. You fit do double harvest: pinch small early tuber and leave the rest make e grow again.",
+      "storage": "Keep yam for barn wey shade and air plenty. Tie or arrange the tuber make dem no touch each other too much. Check am every two to three weeks, remove anyone wey begin rot.",
+      "market": "Lafia, Awe, Doma and Keffi get strong yam market, and Nasarawa yam dey move go Abuja, Makurdi and Plateau. Yam price dey highest around May to July (lean season) and lowest at harvest time (December to February). If you get barn wey fine, storing to sell later fit pay you.",
+      "seasonCalendar": [0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    "rice": {
+      "id": "rice",
+      "display": "Rice",
+      "aliases": ["rice", "shinkafa"],
+      "emoji": "🌾",
+      "summary": "Rice na money crop for Nasarawa - the fadama (lowland) areas of Doma, Nasarawa, Toto and Keana dey produce paddy rice well well, both for rain and irrigation season.",
+      "plantingTime": "For rain-fed lowland rice, plant May to June when rain don steady. For dry season with irrigation, plant December to February. If na upland rice (NERICA), plant June to early July.",
+      "howToPlant": [
+        "Choose your land: lowland/fadama wey fit hold water, or upland field with good rain.",
+        "For lowland, raise nursery first: soak seed overnight, broadcast am for nursery bed, and am go dey ready in 21 to 30 days.",
+        "Transplant 2 to 3 seedlings per hole with spacing about 20cm by 20cm.",
+        "For direct seeding, dibble or drill the seed for moist soil, thin am later.",
+        "Keep 5 to 10cm water for the field for lowland rice - no let the field dry crack and no flood am pass.",
+        "Weed 2 to 3 weeks after transplanting and again around 6 weeks."
+      ],
+      "fertiliser": "Use improved variety like FARO 44, FARO 52, FARO 57 or FARO 66 - dem dey do well for Nassarawa. Apply NPK 15-15-15 at land preparation or 1 to 2 weeks after transplanting (about 2 to 4 bags per hectare). Then top-dress urea two times: at tillering (3 to 4 weeks) and when the rice wan begin form grain (panicle initiation).",
+      "pests": [
+        { "name": "Stem borer and leaf folder", "sign": "White head (dry grain head) or folded leaf wey larva dey inside.", "control": "Remove and destroy affected tiller, keep the field bund clean of weed, and spray recommended insecticide at early sign. Resistant FARO varieties dey help too." },
+        { "name": "Bird (Quelea)", "sign": "Birds go gather chop the grain when e don mature.", "control": "Scare dem with noise, reflective tape or net for small farm. Plan harvest as community so the field no dey exposed for long." },
+        { "name": "African rice gall midge", "sign": "The shoot go dey like onion tube (silvershoot), no grain go form.", "control": "Plant early and together with your neighbours, use tolerant variety, and keep the field free of other grass wey dem like." }
+      ],
+      "diseases": [
+        { "name": "Rice blast", "sign": "Diamond-shape spot with brown edge for leaf; e fit kill the neck wey carry grain.", "control": "Use resistant variety like FARO 52 or 57, no put too much urea, and spray tricyclazole if blast dey common for your area." },
+        { "name": "Bacterial leaf blight", "sign": "Water-soaked stripe from leaf tip, the leaf edge go yellow dry.", "control": "No move seedling from sick field, keep field drainage fine, and no injure the plant when you dey work." },
+        { "name": "Rice yellow mottle virus", "sign": "Yellow-orange leaf and stunted plant.", "control": "Remove and bury the sick plant early, control weed, and plant tolerant variety." }
+      ],
+      "harvest": "Rice go ready around 100 to 140 days, October to December for rain-fed season. Harvest when like 80 percent of the grain don turn golden yellow. Cut am with sickle, tie am small small, and dry am before you thresh.",
+      "storage": "Dry the paddy to about 12 to 14 percent moisture (grain go hard when you bite am), then bag am for clean dry place. No dry am direct for hot bare ground - spread tarpaulin. Protect am from rat and moisture make aflatoxin no enter.",
+      "market": "You fit sell paddy for Doma, Lafia, Nasarawa Eggon and Assakio markets. Milled rice dey price pass paddy - if you fit join mill am, na better money. Big buyers and mills dey operate for Doma and Lafia axis. Dry season rice dey usually meet better price around May to August.",
+      "seasonCalendar": [0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1]
+    },
+    "soybean": {
+      "id": "soybean",
+      "display": "Soybean",
+      "aliases": ["soybean", "soya bean", "soya beans", "soya", "wake soya"],
+      "emoji": "🫛",
+      "summary": "Soybean na the oil bean wey dey hot for Nasarawa - Doma, Lafia, Obi, Wamba and Awe get plenty producers, and buyers dey always dey find am.",
+      "plantingTime": "Plant soybean from mid-June to July, when the rain don full ground. No plant too late pass early August, else the pod no go full well.",
+      "howToPlant": [
+        "Clear and make ridge or flat bed - soybean like soil wey fine.",
+        "Use improved seed from ADP or agro-dealer. Old seed wey don stay plenty no go germinate well.",
+        "Treat the seed with inoculant (rhizobium) before planting - e help the plant take make im own fertiliser from air.",
+        "Plant 2 seeds per hole, spacing 50 to 60cm between rows and 5 to 10cm inside row.",
+        "Weed 2 to 3 weeks after planting and again around 5 to 6 weeks - soybean no like competition at all at all."
+      ],
+      "fertiliser": "Soybean no need plenty nitrogen - the inoculant dey help am make im own. If your soil poor, put single super phosphate (SSP) or NPK with low nitrogen for planting time (1 to 2 bags per hectare). The big secret na the inoculant - e cheap and e dey raise yield well.",
+      "pests": [
+        { "name": "Aphid", "sign": "Small green insect under young leaf, the leaf go curl and sticky.", "control": "Check am early. Strong water spray fit knock dem down, or use recommended insecticide if dem plenty. Weed control dey help too." },
+        { "name": "Pod borer", "sign": "Caterpillar wey dey enter the pod chop the seed.", "control": "Scout from flowering time, handpick for small farm, or spray recommended insecticide at flowering if you see am." },
+        { "name": "Pod-sucking bug", "sign": "The pod go get small hole and the seed inside go shrivel.", "control": "Spray recommended insecticide at podding time and keep the farm free of weed host." }
+      ],
+      "diseases": [
+        { "name": "Soybean rust", "sign": "Small tan-brown spot under the leaf, the leaf go yellow fall quick.", "control": "Plant early with resistant variety, and report am to extension officer quick - rust dey spread fast with wind." },
+        { "name": "Frog eye and bacterial pustule", "sign": "Round spot with brown edge (frog eye) or small raised yellow spot (pustule) for leaf.", "control": "Use clean seed, rotate your land, and spray fungicide if e heavy for wet season." }
+      ],
+      "harvest": "Soybean go mature 100 to 120 days - October to November. When the leaf don fall and the pod don brown rattle, e don ready. Harvest quick so the pod no go shatter seed for ground.",
+      "storage": "Dry the seed well well - soybean wey you store wet go heat and spoil. Bag am for cool dry place, put the bag on top wood make ground moisture no touch am. Check am regular for weevil and mold.",
+      "market": "Soybean get strong market pass plenty crops: processors, feed mills and big buyers (like Olam and AFEX agents) dey operate for Lafia, Doma and Keffi axis. Price dey better around February to June than just after harvest. Clean dry grain dey attract better price - remove stone and dirt before you carry am go market.",
+      "seasonCalendar": [0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0]
+    },
+    "sorghum": {
+      "id": "sorghum",
+      "display": "Sorghum",
+      "aliases": ["sorghum", "guinea corn", "guineacorn", "dawa", "guinea-con"],
+      "emoji": "🌾",
+      "summary": "Sorghum (guinea corn) na strong cereal wey dey survive wey maize fit fail - e dey tolerate heat and short rain, and dem dey use am for tuwo, pap and burukutu.",
+      "plantingTime": "Plant sorghum June to July for Nasarawa when the rain don full. E like the main rain season and e go still manage if rain no too reach October.",
+      "howToPlant": [
+        "Clear and ridge the land - sorghum no like crowded weed at early stage.",
+        "Use improved short variety like SAMSORG from ADP - e dey mature fast and e no dey lodge for wind.",
+        "Plant 2 to 3 seeds per hole, spacing 75cm between rows and 30cm inside row.",
+        "Thin to 2 strong seedlings per stand after 2 weeks.",
+        "Weed 2 to 3 weeks after planting and again around 6 weeks.",
+        "If na land wey Striga dey, use Striga-tolerant variety or rotate with legume first."
+      ],
+      "fertiliser": "Put NPK 15-15-15 at planting or 1 week after (1 to 2 bags per hectare). You fit top-dress small urea at 4 to 6 weeks if the crop dey yellow and rain dey. No overdo am - too much nitrogen dey make am grow leaf instead of grain.",
+      "pests": [
+        { "name": "Shoot fly", "sign": "The young plant middle leaf go just dry (dead heart) 1 to 3 weeks after planting.", "control": "Plant early and together as community - late plant dey suffer am pass. Remove and destroy affected plant. Seed treatment with recommended insecticide dey help." },
+        { "name": "Stem borer", "sign": "Hole for stem and tunnel wey the caterpillar dig inside.", "control": "Remove and burn affected stem. Plant early and keep field clean of wild sorghum grass." },
+        { "name": "Head bug and bird", "sign": "Bug dey suck the soft grain and bird (quelea) dey chop am when e mature.", "control": "Inspect the head from flowering, spray for head bug if dem plenty, and scare bird with noise or net. Harvest as community make bird no concentrate for one farm." }
+      ],
+      "diseases": [
+        { "name": "Anthracnose", "sign": "Red-brown spot with dark edge for leaf and stem.", "control": "Use resistant variety, remove sick plant residue after harvest, and rotate the land." },
+        { "name": "Grain mold", "sign": "Black or pink powder for the grain head if rain catch am for maturity.", "control": "Choose compact-head less open variety wey fit dry fast, harvest quick when e ready, and dry the head well before you thresh." },
+        { "name": "Downy mildew", "sign": "White powder under the leaf and the shoot dey stunt.", "control": "Use clean treated seed, remove infected plant early, and no plant sorghum for the same land back to back." }
+      ],
+      "harvest": "Sorghum go ready October to November, like 100 to 120 days after planting. When the grain don hard and e no dey dent when you press am, e don mature. Cut the head, dry am for sun 3 to 5 days, then thresh.",
+      "storage": "Dry the grain reach 12 to 13 percent moisture. Bag with hermetic bag or treat small with preservative dust - weevil and moth like sorghum well. Keep am for dry ventilated store.",
+      "market": "Sorghum dey sell for Lafia, Awe, Wamba and Nasarawa Eggon markets. Brewery and food people dey buy red sorghum small small, and burukutu brewers dey steady demand am. Price dey usually climb from February as grain scarce for village.",
+      "seasonCalendar": [0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0]
+    },
+    "groundnut": {
+      "id": "groundnut",
+      "display": "Groundnut",
+      "aliases": ["groundnut", "peanut", "gyada", "granut", "granuts"],
+      "emoji": "🥜",
+      "summary": "Groundnut (peanut) dey do well for the light sandy soil of Nasarawa and e dey fix the soil with nitrogen for the next crop.",
+      "plantingTime": "Plant groundnut May to July when rain dey steady. Early planting (May-June) dey escape rosette disease pass late one.",
+      "howToPlant": [
+        "Choose sandy-loam soil wey loose - groundnut pod need soft ground to enter.",
+        "Use clean seed of improved variety like SAMNUT from agro-dealer. Shell am close to planting time, no too early.",
+        "Plant 1 to 2 seeds per hole, 2 to 3cm deep, spacing 60 to 75cm between rows and 15 to 25cm inside row.",
+        "Weed 2 to 3 weeks after planting and again at flowering - after the peg enter ground, stop to disturb the soil.",
+        "Earth up small soil round the plant at flowering make the peg easy enter ground."
+      ],
+      "fertiliser": "Groundnut no need plenty nitrogen - e dey make im own. If soil poor, add SSP single super phosphate or small NPK at planting. Put gypsum (calcium sulphate) for the row at flowering - calcium dey make the pod full well, na secret plenty farmers no know.",
+      "pests": [
+        { "name": "Aphid (rosette vector)", "sign": "Small green insect under leaf; na dem dey bring rosette disease.", "control": "Plant early and at close spacing so the crop cover ground fast. Use tolerant variety. Spray insecticide only if aphid too plenty for young stage." },
+        { "name": "Termite and millipede", "sign": "Dem dey bore the pod under ground, the seed go spoil.", "control": "No use fresh manure wey never rot, harvest on time, and no leave dry grass heap for farm." }
+      ],
+      "diseases": [
+        { "name": "Rosette", "sign": "The plant go just squat with bunchy small yellow leaf, no pod go form.", "control": "Na aphid dey spread am. Plant early, use rosette-tolerant variety, and keep the farm from volunteer groundnut plant." },
+        { "name": "Early and late leaf spot", "sign": "Round brown spot for leaf (some get yellow ring), the leaf go fall quick.", "control": "Rotate with cereal, remove old residue, space the crop well, and spray fungicide like mancozeb if the spot pass 3 weeks old plant." },
+        { "name": "Aflatoxin", "sign": "Mold for the nut wey you no go see but e dey poison body (e fit cause cancer and e dey stunt pikin growth).", "control": "Harvest on time, dry the pod quick and well, no dry am for bare ground, and throw away moldy or shrivel nut. Store am bone dry." }
+      ],
+      "harvest": "Groundnut go ready 90 to 120 days - when the inside of the pod don dark line and most pod full. Lift am with hoe gentle, shake the soil, and dry the plant with pod face up for sun for some days.",
+      "storage": "Dry the pod well (shake am - dry pod dey rattle), then bag am unshelled if you fit - shell dey protect am. No store groundnut wey don mold. Keep the store dry and airy.",
+      "market": "You fit sell groundnut for Lafia, Keffi, Doma and Garaku markets. Oil people and snack makers dey steady buy am. Shelled clean nut dey price pass unshelled one. Price strong around February to May before new season reach.",
+      "seasonCalendar": [0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0]
+    },
+    "cowpea": {
+      "id": "cowpea",
+      "display": "Cowpea (Beans)",
+      "aliases": ["cowpea", "beans", "wake", "black eyed pea", "black-eyed pea"],
+      "emoji": "🫘",
+      "summary": "Cowpea (wake/beans) na protein food wey every home need, and e dey follow correct rotation for any cereal farm.",
+      "plantingTime": "For Nasarawa, the safest time to plant cowpea na July to mid-August - the late-season planting dey dodge the worst flower thrips wahala. Early planting fit April but pest go press am.",
+      "howToPlant": [
+        "Clear and ridge or plant flat - cowpea no too picky but e hate water-log.",
+        "Use improved SAMPEA variety seed - dem dey mature fast and resist disease.",
+        "Plant 2 seeds per hole, spacing 75cm between rows and 25 to 30cm inside row.",
+        "Weed 2 weeks after planting - weed na young cowpea biggest enemy.",
+        "If you dey plant after maize or sorghum, the leftover fertiliser go help am; no add nitrogen."
+      ],
+      "fertiliser": "Cowpea dey make im own nitrogen from air, so no put urea or NPK with high nitrogen at all - e go make am grow leaf instead of pod. If soil poor, small SSP or wood ash na enough.",
+      "pests": [
+        { "name": "Flower thrips", "sign": "Flower go just brown fall without forming pod; small tiny insect inside the flower.", "control": "Late planting (July-August) dey escape dem pass. Spray recommended insecticide once when flower bud show and again at full flower if dem still dey." },
+        { "name": "Maruca pod borer", "sign": "The caterpillar dey web the flower and young pod together and dey chop am.", "control": "Spray at flowering and again 2 weeks after if attack continue. Early planting for late-season crop dey help." },
+        { "name": "Weevil (storage)", "sign": "Small hole for the seed after you don store am some months and powder go dey inside bag.", "control": "Use PICS triple hermetic bag - na the surest way, no chemical need. Just make sure the seed bone dry before you bag am." }
+      ],
+      "diseases": [
+        { "name": "Cowpea aphid-borne mosaic", "sign": "Mosaic pattern for leaf and stunt plant.", "control": "Use resistant SAMPEA variety, control aphid early, and remove sick plant." },
+        { "name": "Bacterial blight", "sign": "Water-soaked spot wey turn brown for leaf and stem.", "control": "Plant clean certified seed and no work the field when leaf wet." }
+      ],
+      "harvest": "Cowpea go ready from 60 to 90 days depending on variety, October to December for late-season crop. Pick the dry pod regular - no wait till all don shatter.",
+      "storage": "Dry the seed well well. Put am for PICS bag or any airtight container with small dried pepper or ash for the top - weevil no go near am. No store am near wet wall.",
+      "market": "Cowpea dey sell any time - na household food. Lafia, Keffi, Doma and Mararaba markets always dey move am. Price dey peak around March to June. Clean grain without weevil hole dey price pass.",
+      "seasonCalendar": [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0]
+    }
+  }
+}

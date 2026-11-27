@@ -1,0 +1,489 @@
+{
+  "meta": {
+    "name": "FarmPadi training corpus",
+    "size": 120,
+    "note": "Simulated Pidgin farmer queries; split 70/30 for training and test of the intent classifier."
+  },
+  "utterances": [
+    {
+      "text": "haro",
+      "intent": "greeting"
+    },
+    {
+      "text": "sannu",
+      "intent": "greeting"
+    },
+    {
+      "text": "how far my padi",
+      "intent": "greeting"
+    },
+    {
+      "text": "good morning o",
+      "intent": "greeting"
+    },
+    {
+      "text": "good afternoon",
+      "intent": "greeting"
+    },
+    {
+      "text": "good evening farmer friend",
+      "intent": "greeting"
+    },
+    {
+      "text": "hello",
+      "intent": "greeting"
+    },
+    {
+      "text": "hi how you dey",
+      "intent": "greeting"
+    },
+    {
+      "text": "bawo ni",
+      "intent": "greeting"
+    },
+    {
+      "text": "sannu da zuwa",
+      "intent": "greeting"
+    },
+    {
+      "text": "how bodi",
+      "intent": "greeting"
+    },
+    {
+      "text": "wetin dey happen",
+      "intent": "greeting"
+    },
+    {
+      "text": "wetin you fit do for me",
+      "intent": "help"
+    },
+    {
+      "text": "who you be sef",
+      "intent": "help"
+    },
+    {
+      "text": "how you go take help my farm",
+      "intent": "help"
+    },
+    {
+      "text": "which kind question i fit ask you",
+      "intent": "help"
+    },
+    {
+      "text": "how i go take plant maize",
+      "intent": "crop_cultivation"
+    },
+    {
+      "text": "show me how to grow cassava step by step",
+      "intent": "crop_cultivation"
+    },
+    {
+      "text": "how person dey plant yam for ridge",
+      "intent": "crop_cultivation"
+    },
+    {
+      "text": "wetin i go do to grow better rice",
+      "intent": "crop_cultivation"
+    },
+    {
+      "text": "how i go take farm soybean for my land",
+      "intent": "crop_cultivation"
+    },
+    {
+      "text": "abeg teach me how to plant sorghum",
+      "intent": "crop_cultivation"
+    },
+    {
+      "text": "how dem dey plant groundnut",
+      "intent": "crop_cultivation"
+    },
+    {
+      "text": "wetin be the correct spacing for maize",
+      "intent": "crop_cultivation"
+    },
+    {
+      "text": "how far make i space my cassava stem",
+      "intent": "crop_cultivation"
+    },
+    {
+      "text": "how deep i go bury yam sett",
+      "intent": "crop_cultivation"
+    },
+    {
+      "text": "how many seed of beans i go put for one hole",
+      "intent": "crop_cultivation"
+    },
+    {
+      "text": "wetin be the best way to prepare land for rice",
+      "intent": "crop_cultivation"
+    },
+    {
+      "text": "how i go take do ridge for guinea corn",
+      "intent": "crop_cultivation"
+    },
+    {
+      "text": "which kind soil soybean like",
+      "intent": "crop_cultivation"
+    },
+    {
+      "text": "how i go take weed my maize farm",
+      "intent": "crop_cultivation"
+    },
+    {
+      "text": "how many times i suppose weed cassava",
+      "intent": "crop_cultivation"
+    },
+    {
+      "text": "how person dey take grow akpu well",
+      "intent": "crop_cultivation"
+    },
+    {
+      "text": "how i go take raise rice nursery",
+      "intent": "crop_cultivation"
+    },
+    {
+      "text": "teach me how to grow masara for nasarawa",
+      "intent": "crop_cultivation"
+    },
+    {
+      "text": "how i go take plant groundnut make e full well",
+      "intent": "crop_cultivation"
+    },
+    {
+      "text": "wetin i need before i start yam farming",
+      "intent": "crop_cultivation"
+    },
+    {
+      "text": "how to cultivate soya beans step by step",
+      "intent": "crop_cultivation"
+    },
+    {
+      "text": "insect dey chop my maize leaf wetin i go do",
+      "intent": "pest_disease"
+    },
+    {
+      "text": "my maize get hole for the funnel na which worm be that",
+      "intent": "pest_disease"
+    },
+    {
+      "text": "fall armyworm don enter my farm how i go fight am",
+      "intent": "pest_disease"
+    },
+    {
+      "text": "which medicine i go spray for armyworm",
+      "intent": "pest_disease"
+    },
+    {
+      "text": "my cassava leaf dey yellow and curl wetin be the problem",
+      "intent": "pest_disease"
+    },
+    {
+      "text": "white insect dey my cassava shoot wetin e be",
+      "intent": "pest_disease"
+    },
+    {
+      "text": "yam wey i store dey rot wetin cause am",
+      "intent": "pest_disease"
+    },
+    {
+      "text": "termite dey kill my yam how i go stop dem",
+      "intent": "pest_disease"
+    },
+    {
+      "text": "my rice leaf dey show brown powder spot",
+      "intent": "pest_disease"
+    },
+    {
+      "text": "blast dey worry my rice wetin i go spray",
+      "intent": "pest_disease"
+    },
+    {
+      "text": "bird dey chop my rice grain how i go drive dem",
+      "intent": "pest_disease"
+    },
+    {
+      "text": "my soybean pod get hole hole inside",
+      "intent": "pest_disease"
+    },
+    {
+      "text": "green insect full my soybean leaf",
+      "intent": "pest_disease"
+    },
+    {
+      "text": "striga don catch my maize wetin i go do",
+      "intent": "pest_disease"
+    },
+    {
+      "text": "my sorghum head dey mold black",
+      "intent": "pest_disease"
+    },
+    {
+      "text": "small fly dey kill my guinea corn seedling",
+      "intent": "pest_disease"
+    },
+    {
+      "text": "beans wey i store don get weevil hole",
+      "intent": "pest_disease"
+    },
+    {
+      "text": "my cowpea flower dey fall without pod why",
+      "intent": "pest_disease"
+    },
+    {
+      "text": "leaf spot dey my groundnut leaf wetin i go spray",
+      "intent": "pest_disease"
+    },
+    {
+      "text": "my groundnut plant just dey squat with small yellow leaf",
+      "intent": "pest_disease"
+    },
+    {
+      "text": "which month i go plant maize for lafia",
+      "intent": "planting_calendar"
+    },
+    {
+      "text": "when be the best time to plant cassava",
+      "intent": "planting_calendar"
+    },
+    {
+      "text": "which time yam planting dey start",
+      "intent": "planting_calendar"
+    },
+    {
+      "text": "when rain season dey start for nasarawa",
+      "intent": "planting_calendar"
+    },
+    {
+      "text": "i fit plant maize for november",
+      "intent": "planting_calendar"
+    },
+    {
+      "text": "when i suppose plant rice for fadama",
+      "intent": "planting_calendar"
+    },
+    {
+      "text": "which month good to plant soybean for doma",
+      "intent": "planting_calendar"
+    },
+    {
+      "text": "best month to plant guinea corn na when",
+      "intent": "planting_calendar"
+    },
+    {
+      "text": "rain don start i fit plant yam now",
+      "intent": "planting_calendar"
+    },
+    {
+      "text": "i fit still plant cassava for august",
+      "intent": "planting_calendar"
+    },
+    {
+      "text": "when maize season dey start for assakio",
+      "intent": "planting_calendar"
+    },
+    {
+      "text": "which time be rice dry season planting",
+      "intent": "planting_calendar"
+    },
+    {
+      "text": "when i go plant beans make pest no worry am",
+      "intent": "planting_calendar"
+    },
+    {
+      "text": "best time to plant groundnut na which month",
+      "intent": "planting_calendar"
+    },
+    {
+      "text": "how many month maize dey take before harvest",
+      "intent": "planting_calendar"
+    },
+    {
+      "text": "when rice go ready for harvest",
+      "intent": "planting_calendar"
+    },
+    {
+      "text": "how long cassava dey stay for ground",
+      "intent": "planting_calendar"
+    },
+    {
+      "text": "which month yam dey mature",
+      "intent": "planting_calendar"
+    },
+    {
+      "text": "which fertiliser good for maize",
+      "intent": "input_guidance"
+    },
+    {
+      "text": "how many bag of npk i go use for one hectare of maize",
+      "intent": "input_guidance"
+    },
+    {
+      "text": "when i go put urea for my maize",
+      "intent": "input_guidance"
+    },
+    {
+      "text": "cassava need fertiliser at all",
+      "intent": "input_guidance"
+    },
+    {
+      "text": "which manure good for yam",
+      "intent": "input_guidance"
+    },
+    {
+      "text": "wetin be the best fertiliser for rice",
+      "intent": "input_guidance"
+    },
+    {
+      "text": "how i go take do urea top dress for shinkafa",
+      "intent": "input_guidance"
+    },
+    {
+      "text": "soybean need fertiliser or just inoculant",
+      "intent": "input_guidance"
+    },
+    {
+      "text": "wetin be rhizobium inoculant for soya beans",
+      "intent": "input_guidance"
+    },
+    {
+      "text": "which seed variety of maize i go buy",
+      "intent": "input_guidance"
+    },
+    {
+      "text": "where i fit buy improved cassava stem for nasarawa",
+      "intent": "input_guidance"
+    },
+    {
+      "text": "which herbicide i go use before i plant maize",
+      "intent": "input_guidance"
+    },
+    {
+      "text": "how i go take treat seed before planting",
+      "intent": "input_guidance"
+    },
+    {
+      "text": "fertiliser rate for sorghum na how many bag",
+      "intent": "input_guidance"
+    },
+    {
+      "text": "how much dem dey sell bag of maize now",
+      "intent": "market_guidance"
+    },
+    {
+      "text": "wetin be the price of yam for lafia market",
+      "intent": "market_guidance"
+    },
+    {
+      "text": "where i fit sell my cassava",
+      "intent": "market_guidance"
+    },
+    {
+      "text": "which market dey buy paddy rice for nasarawa",
+      "intent": "market_guidance"
+    },
+    {
+      "text": "how i go take sell my soybean for better price",
+      "intent": "market_guidance"
+    },
+    {
+      "text": "who dey buy sorghum for lafia",
+      "intent": "market_guidance"
+    },
+    {
+      "text": "when be the best time to sell maize make price high",
+      "intent": "market_guidance"
+    },
+    {
+      "text": "how much bag of garri dey cost now",
+      "intent": "market_guidance"
+    },
+    {
+      "text": "where dem dey buy groundnut for keffi",
+      "intent": "market_guidance"
+    },
+    {
+      "text": "i wan sell my yam where i go carry am go",
+      "intent": "market_guidance"
+    },
+    {
+      "text": "price of beans now na how much",
+      "intent": "market_guidance"
+    },
+    {
+      "text": "i fit store maize make price rise",
+      "intent": "market_guidance"
+    },
+    {
+      "text": "how i go take find buyer for soybean for doma",
+      "intent": "market_guidance"
+    },
+    {
+      "text": "which time yam price dey high pass",
+      "intent": "market_guidance"
+    },
+    {
+      "text": "market wey dey near akwanga wey i fit sell rice",
+      "intent": "market_guidance"
+    },
+    {
+      "text": "na processing or raw cassava pay pass",
+      "intent": "market_guidance"
+    },
+    {
+      "text": "thank you my padi",
+      "intent": "thanks"
+    },
+    {
+      "text": "tank you well well",
+      "intent": "thanks"
+    },
+    {
+      "text": "god bless you o",
+      "intent": "thanks"
+    },
+    {
+      "text": "i appreciate wetin you do",
+      "intent": "thanks"
+    },
+    {
+      "text": "you too much abeg",
+      "intent": "thanks"
+    },
+    {
+      "text": "na so e better thanks",
+      "intent": "thanks"
+    },
+    {
+      "text": "i don learn thank you",
+      "intent": "thanks"
+    },
+    {
+      "text": "ese o",
+      "intent": "thanks"
+    },
+    {
+      "text": "bye bye",
+      "intent": "goodbye"
+    },
+    {
+      "text": "i go come back later",
+      "intent": "goodbye"
+    },
+    {
+      "text": "see you tomorrow",
+      "intent": "goodbye"
+    },
+    {
+      "text": "good night",
+      "intent": "goodbye"
+    },
+    {
+      "text": "make i dey go farm",
+      "intent": "goodbye"
+    },
+    {
+      "text": "later my padi",
+      "intent": "goodbye"
+    }
+  ]
+}
